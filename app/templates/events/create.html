@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center py-3">
+    <div class="col-12 col-lg-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                <h4 class="fw-bold mb-0">Create New Event</h4>
+                <a href="{{ url_for('events.index') }}" class="btn btn-sm btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i> Back to Events
+                </a>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('events.create') }}" novalidate>
+                    {{ form.hidden_tag() }}
+
+                    <div class="row g-3">
+                        <!-- Event Code -->
+                        <div class="col-12 col-md-4">
+                            <label for="{{ form.event_code.id }}" class="form-label">{{ form.event_code.label.text }} <span class="text-danger">*</span></label>
+                            {{ form.event_code(class="form-control text-uppercase" + (" is-invalid" if form.event_code.errors else ""), placeholder="e.g. TECH-2026") }}
+                            <small class="text-muted">Unique identifier code</small>
+                            {% if form.event_code.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.event_code.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Event Name -->
+                        <div class="col-12 col-md-8">
+                            <label for="{{ form.name.id }}" class="form-label">{{ form.name.label.text }} <span class="text-danger">*</span></label>
+                            {{ form.name(class="form-control" + (" is-invalid" if form.name.errors else ""), placeholder="e.g. Annual Tech Symposium") }}
+                            {% if form.name.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.name.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Category -->
+                        <div class="col-12 col-md-6">
+                            <label for="{{ form.category_id.id }}" class="form-label">{{ form.category_id.label.text }} <span class="text-danger">*</span></label>
+                            {{ form.category_id(class="form-select" + (" is-invalid" if form.category_id.errors else "")) }}
+                            {% if form.category_id.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.category_id.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Maximum Capacity -->
+                        <div class="col-12 col-md-6">
+                            <label for="{{ form.max_capacity.id }}" class="form-label">{{ form.max_capacity.label.text }} <span class="text-danger">*</span></label>
+                            {{ form.max_capacity(class="form-control" + (" is-invalid" if form.max_capacity.errors else ""), placeholder="e.g. 100", min="1") }}
+                            <small class="text-muted">Must be greater than 0</small>
+                            {% if form.max_capacity.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.max_capacity.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Venue -->
+                        <div class="col-12 col-md-6">
+                            <label for="{{ form.venue.id }}" class="form-label">{{ form.venue.label.text }} <span class="text-danger">*</span></label>
+                            {{ form.venue(class="form-control" + (" is-invalid" if form.venue.errors else ""), placeholder="e.g. Grand Convention Center Hall A") }}
+                            {% if form.venue.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.venue.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Event Date -->
+                        <div class="col-12 col-md-6">
+                            <label for="{{ form.event_date.id }}" class="form-label">{{ form.event_date.label.text }} <span class="text-danger">*</span></label>
+                            {{ form.event_date(class="form-control" + (" is-invalid" if form.event_date.errors else "")) }}
+                            {% if form.event_date.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.event_date.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Description -->
+                        <div class="col-12">
+                            <label for="{{ form.description.id }}" class="form-label">{{ form.description.label.text }}</label>
+                            {{ form.description(class="form-control" + (" is-invalid" if form.description.errors else ""), rows="4", placeholder="Detailed overview, agenda, speakers, requirements...") }}
+                            {% if form.description.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.description.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                        <a href="{{ url_for('events.index') }}" class="btn btn-outline-secondary">Cancel</a>
+                        {{ form.submit(class="btn btn-primary px-4 fw-semibold") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
