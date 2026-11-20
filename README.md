@@ -208,7 +208,13 @@ flask --app run.py init-db
 ```bash
 python run.py
 ```
-Open your browser at: **`http://localhost:5000`**
+Open your browser at: **`http://localhost:5001`** (or `http://localhost:5000`)
+
+### Default Administrator Account
+A default admin user is seeded for quick login:
+- **Email**: `admin@eventflow.com`
+- **Password**: `admin123`
+*(You can also register new accounts directly from `/auth/register`)*
 
 ---
 
