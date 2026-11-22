@@ -81,7 +81,6 @@ def test_user_logout(auth_client):
     '/dashboard',
     '/events/new',
     '/events/1/edit',
-    '/registrations/new',
 ])
 def test_edge_case_9_unauthenticated_access_redirect(client, protected_url):
     """

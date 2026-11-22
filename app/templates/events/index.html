@@ -151,10 +151,14 @@
                     <a href="{{ url_for('events.detail', id=event.id) }}" class="btn btn-sm btn-outline-secondary">
                         <i class="bi bi-eye"></i> Details
                     </a>
-                    {% if current_user.is_authenticated and not event.is_full %}
+                    {% if not event.is_full %}
                     <a href="{{ url_for('registrations.create', event_id=event.id) }}" class="btn btn-sm btn-success">
                         <i class="bi bi-person-plus-fill"></i> Register
                     </a>
+                    {% else %}
+                    <button class="btn btn-sm btn-outline-secondary disabled" disabled>
+                        <i class="bi bi-lock-fill"></i> Full
+                    </button>
                     {% endif %}
                 </div>
             </div>

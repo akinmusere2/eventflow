@@ -42,10 +42,10 @@ def index():
 
 
 @registrations_bp.route('/new', methods=['GET', 'POST'])
-@login_required
 def create():
     """
-    Register an attendee for an event (Module 3).
+    Register an attendee for an event (Module 3 & Visitor Self-Registration).
+    Open to both public visitors and authenticated users without requiring an account.
     Handles Edge Case 3 (Event at capacity) and Edge Case 4 (Duplicate active email).
     """
     form = AttendeeRegistrationForm()

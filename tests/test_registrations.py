@@ -182,3 +182,38 @@ def test_registration_history_preserved(app, sample_event):
         statuses = [item.status for item in history]
         assert 'ACTIVE' in statuses
         assert 'CANCELLED' in statuses
+
+
+def test_public_visitor_can_register_without_login(client, sample_event, app):
+    """
+    Verify that public visitors (unauthenticated users) can register for events
+    without having to create an account or sign in.
+    """
+    # 1. Visitor can view registration form without login redirect
+    get_resp = client.get(f'/registrations/new?event_id={sample_event.id}')
+    assert get_resp.status_code == 200
+    assert b'Register Attendee' in get_resp.data
+
+    # 2. Visitor submits registration form
+    post_resp = client.post('/registrations/new', data={
+        'event_id': sample_event.id,
+        'attendee_name': 'Ngozi Okonjo',
+        'attendee_email': 'ngozi.visitor@example.com',
+        'notes': 'Keynote listener'
+    }, follow_redirects=True)
+
+    assert post_resp.status_code == 200
+    assert b'Registration successful!' in post_resp.data
+    assert b'Ngozi Okonjo' in post_resp.data
+
+    # 3. Verify in database
+    with app.app_context():
+        reg = Registration.query.filter_by(attendee_email='ngozi.visitor@example.com').first()
+        assert reg is not None
+        assert reg.attendee_name == 'Ngozi Okonjo'
+        assert reg.event_id == sample_event.id
+        assert reg.status == 'ACTIVE'
+
+        ev = db.session.get(Event, sample_event.id)
+        assert ev.active_registrations_count == 1
+
