@@ -1,95 +1,144 @@
 {% extends "base.html" %}
 
 {% block content %}
-<!-- Hero Section -->
-<section class="py-5 text-center position-relative overflow-hidden mb-5">
-    <div class="row justify-content-center">
-        <div class="col-12 col-lg-10 col-xl-9">
-            <!-- Region Badge -->
-            <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-primary bg-opacity-10 border border-primary border-opacity-25 text-primary small fw-bold mb-3 animate-fade-in-up">
-                <span class="fs-6">🇳🇬</span> Nigeria's Premier Event Registration & Capacity Management System
-            </div>
 
-            <!-- Main Headline -->
-            <h1 class="display-4 fw-extrabold tracking-tight mb-3 text-dark animate-fade-in-up delay-1">
-                Empowering Africa's Leading <span class="brand-gradient-text">Summits & Conferences</span>
-            </h1>
+<!-- ========================================================
+     HERO SECTION — Full-bleed cinematic banner
+     ======================================================== -->
+<section class="hero-section position-relative overflow-hidden mb-0">
+    <!-- Background image with overlay -->
+    <div class="hero-bg-image" style="
+        background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1600&q=80&auto=format&fit=crop');
+        background-size: cover;
+        background-position: center 30%;
+        position: absolute; inset: 0;
+    "></div>
+    <!-- Dark gradient overlay -->
+    <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(9,13,22,0.88) 0%, rgba(30,27,75,0.75) 50%, rgba(67,56,202,0.55) 100%);"></div>
+    <!-- Ambient glows -->
+    <div style="position: absolute; top: -80px; left: -80px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(99,102,241,0.3) 0%, transparent 70%); pointer-events: none;"></div>
+    <div style="position: absolute; bottom: -60px; right: -60px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(16,185,129,0.2) 0%, transparent 70%); pointer-events: none;"></div>
 
-            <!-- Subtitle -->
-            <p class="lead text-secondary mx-auto mb-4 animate-fade-in-up delay-2" style="max-width: 720px; font-size: 1.15rem; line-height: 1.7;">
-                From <strong>Lagos</strong> to <strong>Abuja</strong>, <strong>Port Harcourt</strong>, and beyond: seamlessly track attendee registrations in real-time, enforce maximum capacities, block duplicate entries, and preserve complete audit trails.
-            </p>
+    <div class="container-fluid px-4 py-5 position-relative" style="min-height: 92vh; display: flex; align-items: center;">
+        <div class="row w-100 align-items-center g-5">
+            <!-- Left: Text Content -->
+            <div class="col-12 col-lg-6 text-white animate-fade-in-up">
+                <!-- Badge -->
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-4"
+                     style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); font-size: 0.84rem; font-weight: 700; letter-spacing: 0.04em;">
+                    <span style="font-size: 1.1rem;">🇳🇬</span>
+                    Nigeria's Premier Event Management Platform
+                </div>
 
-            <!-- CTA Buttons -->
-            <div class="d-flex justify-content-center gap-3 flex-wrap mb-5 animate-fade-in-up delay-3">
-                <a href="{{ url_for('events.index') }}" class="btn btn-primary btn-lg shadow-lg">
-                    <i class="bi bi-compass"></i> Explore All Events
-                </a>
-                {% if current_user.is_authenticated %}
-                <a href="{{ url_for('dashboard.index') }}" class="btn btn-outline-primary btn-lg">
-                    <i class="bi bi-grid-fill"></i> Go to Dashboard
-                </a>
-                {% else %}
-                <a href="{{ url_for('auth.login') }}" class="btn btn-outline-secondary btn-lg">
-                    <i class="bi bi-shield-lock"></i> Organizer Sign In
-                </a>
-                {% endif %}
-            </div>
+                <h1 class="display-3 fw-extrabold tracking-tight mb-4" style="line-height: 1.1; text-shadow: 0 2px 20px rgba(0,0,0,0.4);">
+                    Empowering Africa's
+                    <span class="brand-gradient-text d-block">Summits &amp; Conferences</span>
+                </h1>
 
-            <!-- Homepage Quick Search Bar -->
-            <div class="card shadow-lg border-0 mx-auto p-2 glass-card animate-fade-in-up delay-4" style="max-width: 650px; border-radius: 16px;">
-                <form method="GET" action="{{ url_for('events.index') }}" class="d-flex gap-2">
-                    <div class="input-group">
-                        <span class="input-group-text bg-transparent border-0 text-muted ps-3">
-                            <i class="bi bi-search fs-5"></i>
-                        </span>
-                        <input type="text" name="q" class="form-control border-0 bg-transparent fs-6" placeholder="Search by city, keyword, or event code (e.g. Lagos, Python, NFW-2026)...">
+                <p class="lead mb-5" style="color: rgba(255,255,255,0.75); max-width: 540px; font-size: 1.1rem; line-height: 1.75;">
+                    From <strong class="text-white">Lagos</strong> to <strong class="text-white">Abuja</strong>, <strong class="text-white">Port Harcourt</strong>, and beyond — register for events in real-time, enforce maximum capacities, and block duplicate entries.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="d-flex flex-wrap gap-3 mb-5 animate-fade-in-up delay-2">
+                    <a href="{{ url_for('events.index') }}" class="btn btn-primary btn-lg shadow-lg" style="font-size: 1rem;">
+                        <i class="bi bi-compass"></i> Explore All Events
+                    </a>
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('dashboard.index') }}" class="btn btn-lg" style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); color: #fff; backdrop-filter: blur(8px);">
+                        <i class="bi bi-grid-fill"></i> Dashboard
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-lg" style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); color: #fff; backdrop-filter: blur(8px);">
+                        <i class="bi bi-shield-lock"></i> Organizer Sign In
+                    </a>
+                    {% endif %}
+                </div>
+
+                <!-- Inline Quick Stats -->
+                <div class="d-flex flex-wrap gap-4">
+                    <div>
+                        <div class="display-6 fw-bold text-white">{{ metrics.total_events }}+</div>
+                        <div class="small" style="color: rgba(255,255,255,0.6);">Active Events</div>
                     </div>
-                    <button type="submit" class="btn btn-primary px-4 rounded-3 text-nowrap">
-                        Search Events
-                    </button>
-                </form>
+                    <div style="width: 1px; background: rgba(255,255,255,0.2);"></div>
+                    <div>
+                        <div class="display-6 fw-bold text-white">{{ metrics.total_active_registrations }}+</div>
+                        <div class="small" style="color: rgba(255,255,255,0.6);">Confirmed Attendees</div>
+                    </div>
+                    <div style="width: 1px; background: rgba(255,255,255,0.2);"></div>
+                    <div>
+                        <div class="display-6 fw-bold text-white">{{ metrics.upcoming_events_count }}</div>
+                        <div class="small" style="color: rgba(255,255,255,0.6);">Upcoming Sessions</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Search + Floating cards -->
+            <div class="col-12 col-lg-6 animate-fade-in-up delay-2">
+                <!-- Quick Search Card -->
+                <div class="card border-0 shadow-xl mb-4" style="border-radius: 20px; background: rgba(16,23,38,0.82); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.1);">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold text-white mb-3"><i class="bi bi-search text-primary me-2"></i>Find Your Event</h5>
+                        <form method="GET" action="{{ url_for('events.index') }}" class="d-flex gap-2">
+                            <div class="input-group">
+                                <span class="input-group-text" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #94a3b8;">
+                                    <i class="bi bi-search"></i>
+                                </span>
+                                <input type="text" name="q" class="form-control"
+                                    style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #fff;"
+                                    placeholder="City, keyword, or event code...">
+                            </div>
+                            <button type="submit" class="btn btn-primary px-4 text-nowrap">Search</button>
+                        </form>
+                        <div class="d-flex gap-2 mt-3 flex-wrap">
+                            <a href="{{ url_for('events.index', category='Conference') }}" class="badge" style="background: rgba(99,102,241,0.2); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.35); text-decoration: none; padding: 0.4em 0.9em; border-radius: 9999px; font-weight: 600; font-size: 0.75rem;">Conference</a>
+                            <a href="{{ url_for('events.index', category='Workshop') }}" class="badge" style="background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); text-decoration: none; padding: 0.4em 0.9em; border-radius: 9999px; font-weight: 600; font-size: 0.75rem;">Workshop</a>
+                            <a href="{{ url_for('events.index', category='Seminar') }}" class="badge" style="background: rgba(14,165,233,0.2); color: #7dd3fc; border: 1px solid rgba(14,165,233,0.35); text-decoration: none; padding: 0.4em 0.9em; border-radius: 9999px; font-weight: 600; font-size: 0.75rem;">Seminar</a>
+                            <a href="{{ url_for('events.index', category='Webinar') }}" class="badge" style="background: rgba(244,63,94,0.2); color: #fda4af; border: 1px solid rgba(244,63,94,0.35); text-decoration: none; padding: 0.4em 0.9em; border-radius: 9999px; font-weight: 600; font-size: 0.75rem;">Webinar</a>
+                            <a href="{{ url_for('events.index', category='Meetup') }}" class="badge" style="background: rgba(245,158,11,0.2); color: #fde68a; border: 1px solid rgba(245,158,11,0.35); text-decoration: none; padding: 0.4em 0.9em; border-radius: 9999px; font-weight: 600; font-size: 0.75rem;">Meetup</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Feature Pills -->
+                <div class="d-flex flex-wrap gap-3">
+                    <div class="d-flex align-items-center gap-2 px-3 py-2 rounded-3" style="background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3); color: #6ee7b7; font-size: 0.84rem; font-weight: 600;">
+                        <i class="bi bi-shield-check-fill"></i> Zero Overbooking
+                    </div>
+                    <div class="d-flex align-items-center gap-2 px-3 py-2 rounded-3" style="background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); color: #a5b4fc; font-size: 0.84rem; font-weight: 600;">
+                        <i class="bi bi-person-check-fill"></i> Duplicate Prevention
+                    </div>
+                    <div class="d-flex align-items-center gap-2 px-3 py-2 rounded-3" style="background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3); color: #fde68a; font-size: 0.84rem; font-weight: 600;">
+                        <i class="bi bi-arrow-repeat"></i> Instant Slot Recovery
+                    </div>
+                    <div class="d-flex align-items-center gap-2 px-3 py-2 rounded-3" style="background: rgba(244,63,94,0.15); border: 1px solid rgba(244,63,94,0.3); color: #fda4af; font-size: 0.84rem; font-weight: 600;">
+                        <i class="bi bi-clock-history"></i> Full Audit Trail
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-</section>
 
-<!-- Live Stats Ticker -->
-<section class="container mb-5">
-    <div class="row g-3">
-        <div class="col-6 col-md-3">
-            <div class="card stat-card-modern text-center p-3 h-100">
-                <h3 class="fw-bold mb-0 text-primary">{{ metrics.total_events }}+</h3>
-                <span class="small text-muted fw-semibold">Active Nigerian Events</span>
-            </div>
-        </div>
-        <div class="col-6 col-md-3">
-            <div class="card stat-card-modern stat-success text-center p-3 h-100">
-                <h3 class="fw-bold mb-0 text-success">{{ metrics.total_active_registrations }}+</h3>
-                <span class="small text-muted fw-semibold">Confirmed Attendees</span>
-            </div>
-        </div>
-        <div class="col-6 col-md-3">
-            <div class="card stat-card-modern stat-warning text-center p-3 h-100">
-                <h3 class="fw-bold mb-0 text-warning">{{ metrics.upcoming_events_count }}</h3>
-                <span class="small text-muted fw-semibold">Upcoming Sessions</span>
-            </div>
-        </div>
-        <div class="col-6 col-md-3">
-            <div class="card stat-card-modern stat-danger text-center p-3 h-100">
-                <h3 class="fw-bold mb-0 text-danger">100%</h3>
-                <span class="small text-muted fw-semibold">Duplicate-Proof Engine</span>
-            </div>
-        </div>
+    <!-- Wave divider -->
+    <div style="position: absolute; bottom: -2px; left: 0; right: 0; overflow: hidden; line-height: 0;">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none" style="display: block; width: 100%; height: 60px;">
+            <path d="M0,40 C200,80 400,0 600,40 C800,80 1000,0 1200,40 L1200,60 L0,60 Z" style="fill: var(--bg-body);"/>
+        </svg>
     </div>
 </section>
 
-<!-- Featured Upcoming Events Section -->
+<!-- Spacer for wave -->
+<div style="height: 40px;"></div>
+
+<!-- ========================================================
+     FEATURED EVENTS — Image Cards
+     ======================================================== -->
 <section class="container mb-5 py-3">
     <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
         <div>
             <span class="badge bg-primary bg-opacity-10 text-primary text-uppercase fw-bold px-3 py-1 rounded-pill small mb-2 d-inline-block">
-                Top Picks
+                🔥 Top Picks
             </span>
             <h2 class="fw-bold mb-1 tracking-tight">Featured Upcoming Events</h2>
             <p class="text-muted mb-0">Discover high-impact conferences, tech workshops, and leadership seminars</p>
@@ -100,14 +149,29 @@
     </div>
 
     <div class="row g-4">
+        {% set event_images = [
+            'https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=600&q=75&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&q=75&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1491975474562-1f4e30bc9468?w=600&q=75&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=75&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=600&q=75&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1529543544282-ea669407fca3?w=600&q=75&auto=format&fit=crop'
+        ] %}
         {% for event in upcoming_events %}
-        <div class="col-12 col-md-6 col-lg-4 animate-fade-in-up">
-            <div class="card card-hoverable h-100 d-flex flex-column border-0 shadow-sm">
-                <div class="card-body p-4 d-flex flex-column">
-                    <!-- Top Category & Code -->
-                    <div class="d-flex justify-content-between align-items-center mb-3">
+        {% set img = event_images[loop.index0 % event_images|length] %}
+        <div class="col-12 col-md-6 col-lg-4 animate-fade-in-up" style="animation-delay: {{ loop.index0 * 0.07 }}s;">
+            <div class="card card-hoverable h-100 d-flex flex-column border-0 shadow-sm event-img-card">
+                <!-- Event Image -->
+                <div class="event-card-img-wrapper position-relative overflow-hidden" style="height: 180px; border-radius: 16px 16px 0 0;">
+                    <img src="{{ img }}"
+                         alt="{{ event.name }}"
+                         style="width:100%; height:100%; object-fit: cover; transition: transform 0.5s ease;"
+                         class="event-card-img"
+                         loading="lazy">
+                    <!-- Category overlay badge -->
+                    <div style="position: absolute; top: 12px; left: 14px;">
                         {% set cat_name = event.category.name|lower %}
-                        <span class="badge-category 
+                        <span class="badge-category
                             {% if 'conf' in cat_name %}badge-cat-conference
                             {% elif 'work' in cat_name %}badge-cat-workshop
                             {% elif 'sem' in cat_name %}badge-cat-seminar
@@ -115,23 +179,33 @@
                             {% else %}badge-cat-meetup{% endif %}">
                             {{ event.category.name }}
                         </span>
+                    </div>
+                    <!-- Sold-out ribbon -->
+                    {% if event.is_full %}
+                    <div style="position: absolute; top: 12px; right: 14px;">
+                        <span class="badge-status badge-full"><i class="bi bi-lock-fill"></i> Sold Out</span>
+                    </div>
+                    {% endif %}
+                    <!-- Gradient fade at bottom -->
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 60px; background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);"></div>
+                </div>
+
+                <div class="card-body p-4 d-flex flex-column">
+                    <!-- Code + Title -->
+                    <div class="d-flex align-items-center gap-2 mb-2">
                         <span class="badge-code">{{ event.event_code }}</span>
                     </div>
-
-                    <!-- Title -->
                     <h5 class="fw-bold mb-2">
                         <a href="{{ url_for('events.detail', id=event.id) }}" class="text-decoration-none text-dark hover-primary">
                             {{ event.name }}
                         </a>
                     </h5>
-
-                    <!-- Description -->
                     <p class="text-muted small mb-3 flex-grow-1">
-                        {{ event.description|truncate(120) if event.description else 'Join industry leaders and practitioners.' }}
+                        {{ event.description|truncate(110) if event.description else 'Join industry leaders and practitioners.' }}
                     </p>
 
-                    <!-- Venue & Schedule Chips -->
-                    <div class="p-3 bg-light rounded-3 mb-3 border border-light">
+                    <!-- Venue & Date -->
+                    <div class="p-3 rounded-3 mb-3 border border-light" style="background: var(--bg-glass, rgba(248,250,252,0.6));">
                         <div class="small text-secondary mb-2 d-flex align-items-start gap-2">
                             <i class="bi bi-geo-alt-fill text-danger mt-1"></i>
                             <span class="text-truncate">{{ event.venue }}</span>
@@ -142,27 +216,23 @@
                         </div>
                     </div>
 
-                    <!-- Capacity Status -->
+                    <!-- Capacity Progress -->
                     <div class="mb-3">
                         <div class="d-flex justify-content-between small fw-semibold mb-1">
-                            <span class="text-muted">Seats: {{ event.active_registrations_count }} / {{ event.max_capacity }}</span>
-                            <span>
-                                {% if event.is_full %}
-                                    <span class="badge-status badge-full"><i class="bi bi-lock-fill"></i> Sold Out</span>
-                                {% else %}
-                                    <span class="badge-status badge-active"><span class="badge-active-dot"></span> {{ event.available_slots }} slots available</span>
-                                {% endif %}
-                            </span>
+                            <span class="text-muted">{{ event.active_registrations_count }}/{{ event.max_capacity }} seats</span>
+                            {% if event.is_full %}
+                                <span class="badge-status badge-full"><i class="bi bi-lock-fill"></i> Full</span>
+                            {% else %}
+                                <span class="badge-status badge-active"><span class="badge-active-dot"></span> {{ event.available_slots }} left</span>
+                            {% endif %}
                         </div>
                         <div class="progress">
                             <div class="progress-bar {% if event.is_full %}progress-bar-danger{% elif event.occupancy_percentage >= 80 %}progress-bar-warning{% else %}progress-bar-success{% endif %}"
-                                 role="progressbar"
-                                 style="width: {{ event.occupancy_percentage }}%">
-                            </div>
+                                 role="progressbar" style="width: {{ event.occupancy_percentage }}%"></div>
                         </div>
                     </div>
 
-                    <!-- Action Footer -->
+                    <!-- Action -->
                     <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
                         <a href="{{ url_for('events.detail', id=event.id) }}" class="btn btn-sm btn-outline-secondary">
                             <i class="bi bi-eye"></i> Details
@@ -184,7 +254,51 @@
     </div>
 </section>
 
-<!-- Why EventFlow - Platform Pillars -->
+<!-- ========================================================
+     CITY SPOTLIGHT — Cities across Nigeria
+     ======================================================== -->
+<section class="mb-5 py-4" style="background: var(--bg-surface); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+        <div class="text-center mb-4">
+            <span class="badge bg-success bg-opacity-10 text-success text-uppercase fw-bold px-3 py-1 rounded-pill small mb-2 d-inline-block">
+                Nationwide Coverage
+            </span>
+            <h2 class="fw-bold tracking-tight mb-1">Events Across Nigeria</h2>
+            <p class="text-muted mb-0">From the South-South to the North — connecting professionals in every region</p>
+        </div>
+        <div class="row g-3">
+            {% set city_imgs = [
+                ('Lagos', 'https://images.unsplash.com/photo-1626016752450-4e2cdc0de516?w=400&q=70&auto=format&fit=crop', '#6366f1'),
+                ('Abuja', 'https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?w=400&q=70&auto=format&fit=crop', '#10b981'),
+                ('Port Harcourt', 'https://images.unsplash.com/photo-1587474260584-136574528ed5?w=400&q=70&auto=format&fit=crop', '#f59e0b'),
+                ('Kano', 'https://images.unsplash.com/photo-1543349689-9a4d426bee8e?w=400&q=70&auto=format&fit=crop', '#f43f5e'),
+                ('Enugu', 'https://images.unsplash.com/photo-1559827291-72ee739d0d9a?w=400&q=70&auto=format&fit=crop', '#06b6d4'),
+                ('Ibadan', 'https://images.unsplash.com/photo-1529543544282-ea669407fca3?w=400&q=70&auto=format&fit=crop', '#8b5cf6'),
+            ] %}
+            {% for city, img_url, color in city_imgs %}
+            <div class="col-6 col-sm-4 col-lg-2">
+                <a href="{{ url_for('events.index', q=city) }}" class="text-decoration-none">
+                    <div class="city-card position-relative overflow-hidden rounded-4 shadow-sm" style="height: 160px;">
+                        <img src="{{ img_url }}" alt="{{ city }}"
+                             style="width:100%; height:100%; object-fit:cover; transition: transform 0.4s ease;"
+                             loading="lazy" class="city-card-img">
+                        <div style="position:absolute; inset:0; background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.1) 60%);"></div>
+                        <div style="position:absolute; bottom:14px; left:14px;">
+                            <div class="fw-bold text-white" style="font-size: 0.95rem;">{{ city }}</div>
+                            <div style="font-size: 0.72rem; color: rgba(255,255,255,0.7);">View Events →</div>
+                        </div>
+                        <div style="position:absolute; top:12px; right:12px; width:10px; height:10px; border-radius:50%; background: {{ color }}; box-shadow: 0 0 8px {{ color }};"></div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ========================================================
+     WHY EVENTFLOW — Feature Pillars with Images
+     ======================================================== -->
 <section class="container py-5 mb-5">
     <div class="text-center mb-5">
         <span class="badge bg-primary bg-opacity-10 text-primary text-uppercase fw-bold px-3 py-1 rounded-pill small mb-2 d-inline-block">
@@ -196,77 +310,216 @@
         </p>
     </div>
 
-    <div class="row g-4">
-        <!-- Pillar 1 -->
-        <div class="col-12 col-md-6 col-lg-3">
-            <div class="card h-100 p-4 border-0 shadow-sm text-center">
-                <div class="stat-icon-wrapper stat-icon-primary mx-auto mb-3">
-                    <i class="bi bi-shield-check"></i>
+    <div class="row g-4 align-items-center mb-5">
+        <!-- Image -->
+        <div class="col-12 col-lg-6 order-lg-2">
+            <div class="position-relative rounded-4 overflow-hidden shadow-xl" style="height: 340px;">
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80&auto=format&fit=crop"
+                     alt="Event registration team at work"
+                     style="width:100%; height:100%; object-fit: cover;"
+                     loading="lazy">
+                <div style="position:absolute; inset:0; background: linear-gradient(135deg, rgba(99,102,241,0.3) 0%, transparent 60%);"></div>
+                <!-- Floating stat badge -->
+                <div style="position:absolute; bottom:24px; left:24px; background: rgba(16,23,38,0.88); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.15); border-radius: 14px; padding: 1rem 1.25rem;">
+                    <div class="display-6 fw-bold text-white">100%</div>
+                    <div class="small" style="color: #94a3b8;">Duplicate-proof registrations</div>
                 </div>
-                <h5 class="fw-bold mb-2">Zero Overbooking</h5>
-                <p class="text-muted small mb-0">
-                    Maximum capacity is enforced at the database and application levels. Registration automatically shuts when full.
-                </p>
             </div>
         </div>
-
-        <!-- Pillar 2 -->
-        <div class="col-12 col-md-6 col-lg-3">
-            <div class="card h-100 p-4 border-0 shadow-sm text-center">
-                <div class="stat-icon-wrapper stat-icon-success mx-auto mb-3">
-                    <i class="bi bi-person-x"></i>
+        <!-- Features list -->
+        <div class="col-12 col-lg-6 order-lg-1">
+            <div class="d-flex flex-column gap-4">
+                <div class="d-flex gap-3 align-items-start">
+                    <div class="stat-icon-wrapper stat-icon-primary flex-shrink-0"><i class="bi bi-shield-check"></i></div>
+                    <div>
+                        <h5 class="fw-bold mb-1">Zero Overbooking</h5>
+                        <p class="text-muted small mb-0">Maximum capacity is enforced at the database and application levels. Registration automatically shuts when full.</p>
+                    </div>
                 </div>
-                <h5 class="fw-bold mb-2">Duplicate Prevention</h5>
-                <p class="text-muted small mb-0">
-                    Attendees cannot register twice for the same event with the same email, keeping attendance counts pure and accurate.
-                </p>
-            </div>
-        </div>
-
-        <!-- Pillar 3 -->
-        <div class="col-12 col-md-6 col-lg-3">
-            <div class="card h-100 p-4 border-0 shadow-sm text-center">
-                <div class="stat-icon-wrapper stat-icon-warning mx-auto mb-3">
-                    <i class="bi bi-arrow-repeat"></i>
+                <div class="d-flex gap-3 align-items-start">
+                    <div class="stat-icon-wrapper stat-icon-success flex-shrink-0"><i class="bi bi-person-x"></i></div>
+                    <div>
+                        <h5 class="fw-bold mb-1">Duplicate Prevention</h5>
+                        <p class="text-muted small mb-0">Attendees cannot register twice for the same event with the same email, keeping attendance counts pure and accurate.</p>
+                    </div>
                 </div>
-                <h5 class="fw-bold mb-2">Slot Replenishment</h5>
-                <p class="text-muted small mb-0">
-                    Attendee cancellations immediately release reserved seats, ensuring full event attendance without manual re-calculation.
-                </p>
-            </div>
-        </div>
-
-        <!-- Pillar 4 -->
-        <div class="col-12 col-md-6 col-lg-3">
-            <div class="card h-100 p-4 border-0 shadow-sm text-center">
-                <div class="stat-icon-wrapper stat-icon-danger mx-auto mb-3">
-                    <i class="bi bi-archive-fill"></i>
+                <div class="d-flex gap-3 align-items-start">
+                    <div class="stat-icon-wrapper stat-icon-warning flex-shrink-0"><i class="bi bi-arrow-repeat"></i></div>
+                    <div>
+                        <h5 class="fw-bold mb-1">Slot Replenishment</h5>
+                        <p class="text-muted small mb-0">Attendee cancellations immediately release reserved seats, ensuring full event attendance without manual re-calculation.</p>
+                    </div>
                 </div>
-                <h5 class="fw-bold mb-2">Historical Preservation</h5>
-                <p class="text-muted small mb-0">
-                    Deleting an event safely archives it, permanently preserving historical attendee registration records for auditing.
-                </p>
+                <div class="d-flex gap-3 align-items-start">
+                    <div class="stat-icon-wrapper stat-icon-danger flex-shrink-0"><i class="bi bi-archive-fill"></i></div>
+                    <div>
+                        <h5 class="fw-bold mb-1">Historical Preservation</h5>
+                        <p class="text-muted small mb-0">Deleting an event safely archives it, permanently preserving historical attendee registration records for auditing.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Call to Action Footer Card -->
+<!-- ========================================================
+     CATEGORIES SHOWCASE — Visual tiles
+     ======================================================== -->
+<section class="mb-5 py-4" style="background: var(--bg-surface); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold tracking-tight mb-1">Browse by Category</h2>
+            <p class="text-muted mb-0">Every type of professional gathering, all in one platform</p>
+        </div>
+        <div class="row g-3">
+            {% set cats = [
+                ('Conference', 'bi-mic-fill', '#6366f1', 'rgba(99,102,241,0.15)', 'rgba(99,102,241,0.35)', 'Large formal meetings for networking, keynotes, and industry-wide discussions.', 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=500&q=70&auto=format&fit=crop'),
+                ('Workshop', 'bi-tools', '#10b981', 'rgba(16,185,129,0.15)', 'rgba(16,185,129,0.35)', 'Hands-on skills sessions with expert instructors and practical projects.', 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=500&q=70&auto=format&fit=crop'),
+                ('Seminar', 'bi-person-video3', '#06b6d4', 'rgba(6,182,212,0.15)', 'rgba(6,182,212,0.35)', 'Academic and professional presentations with deep Q&A dialogue.', 'https://images.unsplash.com/photo-1529543544282-ea669407fca3?w=500&q=70&auto=format&fit=crop'),
+                ('Webinar', 'bi-camera-video-fill', '#f43f5e', 'rgba(244,63,94,0.15)', 'rgba(244,63,94,0.35)', 'Live-streamed online events reaching audiences across the country.', 'https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=500&q=70&auto=format&fit=crop'),
+                ('Meetup', 'bi-people-fill', '#f59e0b', 'rgba(245,158,11,0.15)', 'rgba(245,158,11,0.35)', 'Informal community gatherings for networking and shared interests.', 'https://images.unsplash.com/photo-1491975474562-1f4e30bc9468?w=500&q=70&auto=format&fit=crop'),
+            ] %}
+            {% for name, icon, color, bg, border, desc, img in cats %}
+            <div class="col-12 col-sm-6 col-lg" style="min-width: 200px;">
+                <a href="{{ url_for('events.index', category=name) }}" class="text-decoration-none">
+                    <div class="card card-hoverable h-100 border-0 shadow-sm overflow-hidden">
+                        <div style="height: 110px; overflow: hidden;">
+                            <img src="{{ img }}" alt="{{ name }}" style="width:100%; height:100%; object-fit:cover; transition: transform 0.4s ease;" loading="lazy" class="category-card-img">
+                        </div>
+                        <div class="card-body p-3 text-center">
+                            <div class="mb-2" style="width:40px; height:40px; border-radius:12px; background:{{ bg }}; border: 1px solid {{ border }}; display:flex; align-items:center; justify-content:center; margin: 0 auto; color: {{ color }}; font-size: 1.1rem;">
+                                <i class="bi {{ icon }}"></i>
+                            </div>
+                            <h6 class="fw-bold mb-1" style="color: {{ color }};">{{ name }}</h6>
+                            <p class="text-muted" style="font-size: 0.75rem; line-height: 1.4; margin:0;">{{ desc }}</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ========================================================
+     TESTIMONIAL / SOCIAL PROOF BANNER
+     ======================================================== -->
+<section class="container py-5 mb-5">
+    <div class="row g-4 align-items-center">
+        <div class="col-12 col-lg-5">
+            <span class="badge bg-warning bg-opacity-10 text-warning text-uppercase fw-bold px-3 py-1 rounded-pill small mb-3 d-inline-block">
+                Trusted Nationwide
+            </span>
+            <h2 class="fw-bold tracking-tight mb-3" style="font-size: 2rem;">Built for the Nigerian Event Industry</h2>
+            <p class="text-muted mb-4" style="line-height: 1.8;">
+                EventFlow handles the complexity of managing thousands of registrations, preventing conflicts, and generating comprehensive audit reports — so organizers can focus on delivering world-class events.
+            </p>
+            <div class="row g-3">
+                <div class="col-6">
+                    <div class="p-3 rounded-3 text-center" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                        <div class="display-6 fw-bold text-primary">{{ metrics.total_events }}+</div>
+                        <div class="small text-muted fw-semibold">Events Managed</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-3 rounded-3 text-center" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                        <div class="display-6 fw-bold text-success">{{ metrics.total_active_registrations }}+</div>
+                        <div class="small text-muted fw-semibold">Registrations</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-3 rounded-3 text-center" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                        <div class="display-6 fw-bold text-warning">{{ metrics.upcoming_events_count }}</div>
+                        <div class="small text-muted fw-semibold">Upcoming Events</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-3 rounded-3 text-center" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                        <div class="display-6 fw-bold text-danger">0</div>
+                        <div class="small text-muted fw-semibold">Duplicate Entries</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-7">
+            <div class="row g-3">
+                <div class="col-6">
+                    <div class="rounded-4 overflow-hidden shadow-sm" style="height: 200px;">
+                        <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=600&q=75&auto=format&fit=crop"
+                             alt="Conference audience" style="width:100%; height:100%; object-fit:cover;" loading="lazy">
+                    </div>
+                </div>
+                <div class="col-6 d-flex flex-column gap-3">
+                    <div class="rounded-4 overflow-hidden shadow-sm flex-grow-1">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&q=75&auto=format&fit=crop"
+                             alt="Workshop session" style="width:100%; height:100%; object-fit:cover;" loading="lazy">
+                    </div>
+                    <div class="rounded-4 overflow-hidden shadow-sm flex-grow-1">
+                        <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=600&q=75&auto=format&fit=crop"
+                             alt="Networking event" style="width:100%; height:100%; object-fit:cover;" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================================
+     CTA FOOTER CARD
+     ======================================================== -->
 <section class="container mb-5">
-    <div class="p-5 rounded-4 text-center position-relative overflow-hidden text-white shadow-xl" 
+    <div class="position-relative overflow-hidden rounded-4 shadow-xl text-white p-5 text-center"
          style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4f46e5 100%);">
-        <h2 class="display-6 fw-extrabold mb-3">Ready to Organize Your Next Event?</h2>
-        <p class="text-white-50 lead fs-6 mx-auto mb-4" style="max-width: 620px;">
-            Join event managers, corporate leaders, and community builders organizing conferences, workshops, and meetups with EventFlow.
-        </p>
-        <div class="d-flex justify-content-center gap-3 flex-wrap">
-            <a href="{{ url_for('auth.register') }}" class="btn btn-success btn-lg shadow-sm">
-                <i class="bi bi-rocket-takeoff-fill"></i> Get Started Free
-            </a>
-            <a href="{{ url_for('events.index') }}" class="btn btn-outline-light btn-lg">
-                <i class="bi bi-search"></i> Browse All Events
-            </a>
+        <!-- Background image with overlay -->
+        <div style="position:absolute; inset:0; opacity: 0.12;">
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&q=60&auto=format&fit=crop"
+                 style="width:100%; height:100%; object-fit:cover;" alt="">
+        </div>
+        <div style="position:absolute; top:-60px; left:-60px; width:300px; height:300px; background:radial-gradient(circle, rgba(168,85,247,0.4) 0%, transparent 70%); pointer-events:none;"></div>
+        <div style="position:absolute; bottom:-40px; right:-40px; width:200px; height:200px; background:radial-gradient(circle, rgba(16,185,129,0.3) 0%, transparent 70%); pointer-events:none;"></div>
+
+        <div class="position-relative">
+            <span class="badge px-3 py-1 rounded-pill mb-3 d-inline-block" style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.05em;">
+                🚀 Get Started Today
+            </span>
+            <h2 class="display-6 fw-extrabold mb-3">Ready to Organize Your Next Event?</h2>
+            <p class="text-white-50 lead fs-6 mx-auto mb-4" style="max-width: 620px;">
+                Join event managers, corporate leaders, and community builders organizing conferences, workshops, and meetups across Nigeria with EventFlow.
+            </p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="{{ url_for('auth.register') }}" class="btn btn-success btn-lg shadow-sm">
+                    <i class="bi bi-rocket-takeoff-fill"></i> Get Started Free
+                </a>
+                <a href="{{ url_for('events.index') }}" class="btn btn-outline-light btn-lg">
+                    <i class="bi bi-search"></i> Browse All Events
+                </a>
+            </div>
         </div>
     </div>
 </section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Image hover zoom on event and city cards
+document.querySelectorAll('.event-img-card').forEach(card => {
+    const img = card.querySelector('.event-card-img');
+    if (!img) return;
+    card.addEventListener('mouseenter', () => img.style.transform = 'scale(1.08)');
+    card.addEventListener('mouseleave', () => img.style.transform = 'scale(1)');
+});
+document.querySelectorAll('.city-card').forEach(card => {
+    const img = card.querySelector('.city-card-img');
+    if (!img) return;
+    card.addEventListener('mouseenter', () => img.style.transform = 'scale(1.1)');
+    card.addEventListener('mouseleave', () => img.style.transform = 'scale(1)');
+});
+document.querySelectorAll('.category-card-img').forEach(img => {
+    const card = img.closest('.card');
+    if (!card) return;
+    card.addEventListener('mouseenter', () => img.style.transform = 'scale(1.1)');
+    card.addEventListener('mouseleave', () => img.style.transform = 'scale(1)');
+});
+</script>
 {% endblock %}

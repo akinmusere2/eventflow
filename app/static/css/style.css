@@ -128,6 +128,36 @@ main {
 }
 
 /* ==========================================================================
+   Hero Section — Full-bleed cinematic banner
+   ========================================================================== */
+.hero-section {
+    margin-top: -1rem; /* Bleed under navbar */
+}
+
+.hero-section main {
+    padding-top: 0 !important;
+}
+
+/* Event image cards hover zoom */
+.event-card-img-wrapper .event-card-img,
+.city-card .city-card-img,
+.category-card-img {
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.event-img-card:hover .event-card-img {
+    transform: scale(1.07);
+}
+
+.city-card:hover .city-card-img {
+    transform: scale(1.1);
+}
+
+.card:hover .category-card-img {
+    transform: scale(1.1);
+}
+
+/* ==========================================================================
    Animations & Keyframes
    ========================================================================== */
 @keyframes fadeInUp {
