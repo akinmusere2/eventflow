@@ -68,4 +68,34 @@ document.addEventListener('DOMContentLoaded', () => {
         else greeting = 'Good evening';
         greetingEl.textContent = greeting;
     }
+
+    // 6. Dark / Light Mode Switcher with Persistence (Default: Dark Mode)
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeLabel = document.querySelector('.theme-toggle-label');
+
+    function updateThemeUI(theme) {
+        document.documentElement.setAttribute('data-bs-theme', theme);
+        try {
+            localStorage.setItem('eventflow-theme', theme);
+        } catch (e) {
+            // LocalStorage might be disabled in private browsing
+        }
+        if (themeLabel) {
+            themeLabel.textContent = theme === 'dark' ? 'Dark' : 'Light';
+        }
+        if (themeToggleBtn) {
+            themeToggleBtn.setAttribute('title', theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+        }
+    }
+
+    // Initialize UI state
+    let activeTheme = document.documentElement.getAttribute('data-bs-theme') || 'dark';
+    updateThemeUI(activeTheme);
+
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+            activeTheme = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+            updateThemeUI(activeTheme);
+        });
+    }
 });

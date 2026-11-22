@@ -1,9 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ title }} - EventFlow</title>
+    <!-- Instant Theme Loader (Zero FOUC, Dark Mode Default) -->
+    <script>
+        (function() {
+            try {
+                const storedTheme = localStorage.getItem('eventflow-theme');
+                const theme = storedTheme ? storedTheme : 'dark';
+                document.documentElement.setAttribute('data-bs-theme', theme);
+            } catch (e) {
+                document.documentElement.setAttribute('data-bs-theme', 'dark');
+            }
+        })();
+    </script>
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,6 +77,15 @@
                 </ul>
 
                 <div class="d-flex align-items-center gap-2">
+                    <!-- Dark / Light Theme Toggle -->
+                    <button id="themeToggleBtn" class="theme-toggle-btn" type="button" aria-label="Toggle dark or light mode" title="Toggle Theme (Dark/Light)">
+                        <span class="theme-icon-container">
+                            <i class="bi bi-moon-stars-fill theme-moon"></i>
+                            <i class="bi bi-sun-fill theme-sun"></i>
+                        </span>
+                        <span class="theme-toggle-label d-none d-sm-inline">Dark</span>
+                    </button>
+
                     {% if current_user.is_authenticated %}
                     <a href="{{ url_for('events.create') }}" class="btn btn-sm btn-primary d-none d-md-inline-flex">
                         <i class="bi bi-plus-lg"></i>
