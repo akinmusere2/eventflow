@@ -1,132 +1,151 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="mb-4">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-        <div>
-            <div class="d-flex align-items-center gap-2 mb-1">
-                <span class="badge bg-secondary font-monospace fs-6">{{ event.event_code }}</span>
-                <span class="badge bg-light text-dark border">{{ event.category.name }}</span>
-                {% if event.is_deleted %}
-                    <span class="badge bg-danger">Archived / Deleted</span>
-                {% elif event.is_full %}
-                    <span class="badge-full">Full Capacity</span>
-                {% else %}
-                    <span class="badge-active">{{ event.available_slots }} slots available</span>
+<!-- Event Header Card -->
+<div class="card shadow-sm border-0 mb-4 overflow-hidden">
+    <div class="card-body p-4 p-md-5 bg-white position-relative">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-3">
+            <div>
+                <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
+                    {% set cat_name = event.category.name|lower %}
+                    <span class="badge-category 
+                        {% if 'conf' in cat_name %}badge-cat-conference
+                        {% elif 'work' in cat_name %}badge-cat-workshop
+                        {% elif 'sem' in cat_name %}badge-cat-seminar
+                        {% elif 'web' in cat_name %}badge-cat-webinar
+                        {% else %}badge-cat-meetup{% endif %} fs-6">
+                        {{ event.category.name }}
+                    </span>
+                    <span class="badge-code fs-6">{{ event.event_code }}</span>
+                    {% if event.is_deleted %}
+                        <span class="badge bg-danger text-white rounded-pill px-3 py-1">Archived / Deleted</span>
+                    {% elif event.is_full %}
+                        <span class="badge-status badge-full fs-6"><i class="bi bi-lock-fill"></i> Sold Out</span>
+                    {% else %}
+                        <span class="badge-status badge-active fs-6"><span class="badge-active-dot"></span> {{ event.available_slots }} slots available</span>
+                    {% endif %}
+                </div>
+                <h1 class="fw-bold tracking-tight mb-2">{{ event.name }}</h1>
+            </div>
+
+            <!-- Header Action Buttons -->
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="{{ url_for('events.index') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> Back to Events
+                </a>
+                {% if not event.is_deleted and current_user.is_authenticated %}
+                    {% if not event.is_full %}
+                    <a href="{{ url_for('registrations.create', event_id=event.id) }}" class="btn btn-success shadow-sm">
+                        <i class="bi bi-person-plus-fill"></i> Register Attendee
+                    </a>
+                    {% endif %}
+                    <a href="{{ url_for('events.edit', id=event.id) }}" class="btn btn-outline-primary">
+                        <i class="bi bi-pencil-square"></i> Edit Event
+                    </a>
+                    <form method="POST" action="{{ url_for('events.delete', id=event.id) }}" class="d-inline"
+                          onsubmit="return confirm('Are you sure you want to delete/archive this event? Historical attendee records will be permanently preserved.');">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        <button type="submit" class="btn btn-outline-danger">
+                            <i class="bi bi-trash3-fill"></i> Delete
+                        </button>
+                    </form>
                 {% endif %}
             </div>
-            <h2 class="fw-bold mb-0">{{ event.name }}</h2>
         </div>
 
-        <div class="d-flex gap-2">
-            <a href="{{ url_for('events.index') }}" class="btn btn-outline-secondary">
-                <i class="bi bi-arrow-left me-1"></i> Back to Events
-            </a>
-            {% if not event.is_deleted and current_user.is_authenticated %}
-                {% if not event.is_full %}
-                <a href="{{ url_for('registrations.create', event_id=event.id) }}" class="btn btn-success">
-                    <i class="bi bi-person-plus me-1"></i> Register Attendee
-                </a>
-                {% endif %}
-                <a href="{{ url_for('events.edit', id=event.id) }}" class="btn btn-outline-primary">
-                    <i class="bi bi-pencil me-1"></i> Edit
-                </a>
-                <form method="POST" action="{{ url_for('events.delete', id=event.id) }}" class="d-inline"
-                      onsubmit="return confirm('Are you sure you want to delete this event? If registrations exist, historical records will be preserved in the archive.');">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-                    <button type="submit" class="btn btn-outline-danger">
-                        <i class="bi bi-trash me-1"></i> Delete
-                    </button>
-                </form>
-            {% endif %}
+        {% if event.is_deleted %}
+        <div class="alert alert-warning mb-0 mt-3" role="alert">
+            <i class="bi bi-archive-fill me-2 fs-5"></i>
+            <div>
+                <strong>Archived Event Notice:</strong> This event is archived. No new registrations are allowed, but all historical registration records are preserved for auditing.
+            </div>
         </div>
+        {% endif %}
     </div>
 </div>
-
-{% if event.is_deleted %}
-<div class="alert alert-warning d-flex align-items-center mb-4" role="alert">
-    <i class="bi bi-archive-fill me-2 fs-5"></i>
-    <div>
-        <strong>Archived Event:</strong> This event has been archived/deleted. No new registrations are accepted, but all historical registration records below are preserved for auditing.
-    </div>
-</div>
-{% endif %}
 
 <div class="row g-4 mb-4">
-    <!-- Event Details Card -->
+    <!-- Left Column: Event Overview & Description -->
     <div class="col-12 col-lg-8">
-        <div class="card shadow-sm h-100">
-            <div class="card-header bg-white py-3">
-                <h5 class="fw-bold mb-0">Event Overview</h5>
+        <div class="card shadow-sm border-0 mb-4 h-100">
+            <div class="card-header bg-white py-3 px-4 border-bottom">
+                <h5 class="fw-bold mb-0 text-dark">
+                    <i class="bi bi-info-circle text-primary me-2"></i>Event Information & Venue
+                </h5>
             </div>
-            <div class="card-body">
-                <div class="row g-3 mb-4">
+            <div class="card-body p-4">
+                <div class="row g-4 mb-4">
                     <div class="col-sm-6">
-                        <span class="text-muted small d-block">Venue</span>
-                        <strong><i class="bi bi-geo-alt text-danger me-1"></i>{{ event.venue }}</strong>
+                        <div class="p-3 bg-light rounded-3 border border-light">
+                            <span class="text-muted small d-block mb-1">Scheduled Date & Time</span>
+                            <strong class="text-dark d-flex align-items-center gap-2">
+                                <i class="bi bi-calendar3 text-primary"></i>
+                                {{ event.event_date.strftime('%A, %B %d, %Y at %H:%M') }}
+                            </strong>
+                        </div>
                     </div>
                     <div class="col-sm-6">
-                        <span class="text-muted small d-block">Date & Time</span>
-                        <strong><i class="bi bi-calendar-event text-primary me-1"></i>{{ event.event_date.strftime('%A, %B %d, %Y at %H:%M') }}</strong>
-                    </div>
-                    <div class="col-sm-6">
-                        <span class="text-muted small d-block">Category</span>
-                        <span class="badge bg-light text-dark border">{{ event.category.name }}</span>
-                    </div>
-                    <div class="col-sm-6">
-                        <span class="text-muted small d-block">Created On</span>
-                        <span>{{ event.created_at.strftime('%b %d, %Y') }}</span>
+                        <div class="p-3 bg-light rounded-3 border border-light">
+                            <span class="text-muted small d-block mb-1">Location & Venue</span>
+                            <strong class="text-dark d-flex align-items-center gap-2">
+                                <i class="bi bi-geo-alt-fill text-danger"></i>
+                                {{ event.venue }}
+                            </strong>
+                        </div>
                     </div>
                 </div>
 
-                <h6 class="fw-bold">Description</h6>
-                <p class="text-muted mb-0" style="white-space: pre-line;">
-                    {{ event.description or 'No detailed description provided.' }}
-                </p>
+                <h6 class="fw-bold text-dark mb-2">Event Description</h6>
+                <div class="text-secondary bg-light bg-opacity-50 p-4 rounded-3 border border-light" style="white-space: pre-line; line-height: 1.7;">
+                    {{ event.description or 'No detailed description provided for this event.' }}
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Capacity Card -->
+    <!-- Right Column: Capacity Status Card -->
     <div class="col-12 col-lg-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-header bg-white py-3">
-                <h5 class="fw-bold mb-0">Capacity & Attendance</h5>
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white py-3 px-4 border-bottom">
+                <h5 class="fw-bold mb-0 text-dark">
+                    <i class="bi bi-people-fill text-success me-2"></i>Capacity & Occupancy
+                </h5>
             </div>
-            <div class="card-body">
+            <div class="card-body p-4 d-flex flex-column">
                 <div class="d-flex justify-content-between align-items-baseline mb-2">
-                    <span class="text-muted">Occupancy</span>
-                    <span class="h4 fw-bold mb-0">{{ event.occupancy_percentage }}%</span>
+                    <span class="text-muted fw-semibold">Current Occupancy</span>
+                    <span class="display-6 fw-bold text-dark">{{ event.occupancy_percentage }}%</span>
                 </div>
-                <div class="progress mb-3" style="height: 10px;">
-                    <div class="progress-bar {{ 'bg-danger' if event.is_full else ('bg-warning' if event.occupancy_percentage >= 80 else 'bg-success') }}"
+                
+                <div class="progress mb-4" style="height: 12px;">
+                    <div class="progress-bar {% if event.is_full %}progress-bar-danger{% elif event.occupancy_percentage >= 80 %}progress-bar-warning{% else %}progress-bar-success{% endif %}"
                          role="progressbar"
                          style="width: {{ event.occupancy_percentage }}%"></div>
                 </div>
 
-                <ul class="list-group list-group-flush small">
-                    <li class="list-group-item d-flex justify-content-between px-0">
-                        <span>Max Capacity:</span>
-                        <strong>{{ event.max_capacity }}</strong>
+                <ul class="list-group list-group-flush mb-4">
+                    <li class="list-group-item d-flex justify-content-between px-0 py-2 border-light">
+                        <span class="text-muted">Maximum Capacity:</span>
+                        <strong class="text-dark">{{ event.max_capacity }} seats</strong>
                     </li>
-                    <li class="list-group-item d-flex justify-content-between px-0">
-                        <span>Active Registrations:</span>
+                    <li class="list-group-item d-flex justify-content-between px-0 py-2 border-light">
+                        <span class="text-muted">Active Registrations:</span>
                         <strong class="text-success">{{ event.active_registrations_count }}</strong>
                     </li>
-                    <li class="list-group-item d-flex justify-content-between px-0">
-                        <span>Available Slots:</span>
+                    <li class="list-group-item d-flex justify-content-between px-0 py-2 border-light">
+                        <span class="text-muted">Available Slots:</span>
                         <strong class="{{ 'text-danger' if event.available_slots == 0 else 'text-primary' }}">{{ event.available_slots }}</strong>
                     </li>
-                    <li class="list-group-item d-flex justify-content-between px-0">
-                        <span>Cancelled Registrations:</span>
-                        <span class="text-muted">{{ event.cancelled_registrations_count }}</span>
+                    <li class="list-group-item d-flex justify-content-between px-0 py-2 border-light">
+                        <span class="text-muted">Cancelled Registrations:</span>
+                        <span class="text-secondary">{{ event.cancelled_registrations_count }}</span>
                     </li>
                 </ul>
 
                 {% if not event.is_deleted and not event.is_full and current_user.is_authenticated %}
-                <div class="d-grid mt-4">
-                    <a href="{{ url_for('registrations.create', event_id=event.id) }}" class="btn btn-success">
-                        <i class="bi bi-person-plus me-1"></i> Register Attendee
+                <div class="d-grid mt-auto">
+                    <a href="{{ url_for('registrations.create', event_id=event.id) }}" class="btn btn-success btn-lg shadow-sm">
+                        <i class="bi bi-person-plus-fill"></i> Register Attendee
                     </a>
                 </div>
                 {% endif %}
@@ -135,46 +154,52 @@
     </div>
 </div>
 
-<!-- Attendees List -->
-<div class="card shadow-sm">
-    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-        <h5 class="fw-bold mb-0">Registered Attendees ({{ active_registrations|length }} active, {{ cancelled_registrations|length }} cancelled)</h5>
+<!-- Registered Attendees Section -->
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold mb-0">
+            Registered Attendees ({{ active_registrations|length }} active, {{ cancelled_registrations|length }} cancelled)
+        </h5>
     </div>
     <div class="card-body p-0">
-        <!-- Active Registrations Table -->
+        <!-- Active Attendees Table -->
         {% if active_registrations %}
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
-                <thead class="table-light">
+                <thead>
                     <tr>
-                        <th>Attendee Name</th>
+                        <th class="ps-4">Attendee Name</th>
                         <th>Email Address</th>
                         <th>Registration Date</th>
                         <th>Status</th>
-                        <th class="text-end">Actions</th>
+                        <th class="text-end pe-4">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for reg in active_registrations %}
                     <tr>
-                        <td class="fw-semibold">
-                            <a href="{{ url_for('registrations.detail', id=reg.id) }}" class="text-decoration-none text-dark">
+                        <td class="ps-4 fw-bold text-dark">
+                            <a href="{{ url_for('registrations.detail', id=reg.id) }}" class="text-decoration-none text-dark hover-primary">
                                 {{ reg.attendee_name }}
                             </a>
                         </td>
                         <td>{{ reg.attendee_email }}</td>
-                        <td class="small text-muted">{{ reg.registration_date.strftime('%b %d, %Y %H:%M') }}</td>
-                        <td><span class="badge-active">Active</span></td>
-                        <td class="text-end">
-                            <a href="{{ url_for('registrations.detail', id=reg.id) }}" class="btn btn-sm btn-outline-secondary me-1" title="View Details">
-                                <i class="bi bi-eye"></i>
+                        <td class="small text-muted">{{ reg.registration_date.strftime('%b %d, %Y at %H:%M') }}</td>
+                        <td>
+                            <span class="badge-status badge-active">
+                                <span class="badge-active-dot"></span> Active
+                            </span>
+                        </td>
+                        <td class="text-end pe-4">
+                            <a href="{{ url_for('registrations.detail', id=reg.id) }}" class="btn btn-sm btn-outline-secondary me-1">
+                                <i class="bi bi-eye"></i> Details
                             </a>
                             {% if current_user.is_authenticated %}
                             <form method="POST" action="{{ url_for('registrations.cancel', id=reg.id) }}" class="d-inline"
-                                  onsubmit="return confirm('Cancel this registration? This will free up a slot.');">
+                                  onsubmit="return confirm('Cancel this registration? This will immediately free up an attendance slot.');">
                                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-                                <button type="submit" class="btn btn-sm btn-outline-warning" title="Cancel Registration">
-                                    <i class="bi bi-x-circle me-1"></i> Cancel
+                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Cancel registration">
+                                    <i class="bi bi-x-circle"></i> Cancel
                                 </button>
                             </form>
                             {% endif %}
@@ -185,38 +210,40 @@
             </table>
         </div>
         {% else %}
-        <div class="empty-state py-4 text-center">
+        <div class="empty-state py-5 text-center">
             <div class="empty-state-icon"><i class="bi bi-person-x"></i></div>
-            <h6>No Active Attendees</h6>
-            <p class="text-muted small">No active registrations have been made for this event yet.</p>
+            <h6 class="fw-bold">No Active Attendees Yet</h6>
+            <p class="text-muted small">No attendees have registered for this event yet.</p>
         </div>
         {% endif %}
 
         <!-- Cancelled Registrations Section -->
         {% if cancelled_registrations %}
-        <div class="p-3 bg-light border-top">
-            <h6 class="fw-bold text-muted mb-3"><i class="bi bi-clock-history me-1"></i> Cancelled Registrations ({{ cancelled_registrations|length }})</h6>
+        <div class="p-4 bg-light border-top border-light">
+            <h6 class="fw-bold text-muted mb-3">
+                <i class="bi bi-clock-history me-1"></i> Cancelled Registrations Log ({{ cancelled_registrations|length }})
+            </h6>
             <div class="table-responsive">
-                <table class="table table-sm table-hover align-middle mb-0 bg-white rounded">
+                <table class="table table-sm table-hover align-middle mb-0 bg-white rounded-3 shadow-xs">
                     <thead>
                         <tr class="text-muted">
-                            <th>Attendee Name</th>
+                            <th class="ps-3">Attendee Name</th>
                             <th>Email Address</th>
                             <th>Cancelled On</th>
                             <th>Status</th>
-                            <th class="text-end">Details</th>
+                            <th class="text-end pe-3">View</th>
                         </tr>
                     </thead>
                     <tbody>
                         {% for reg in cancelled_registrations %}
                         <tr>
-                            <td>{{ reg.attendee_name }}</td>
+                            <td class="ps-3">{{ reg.attendee_name }}</td>
                             <td>{{ reg.attendee_email }}</td>
                             <td class="small text-muted">{{ reg.cancelled_at.strftime('%b %d, %Y %H:%M') if reg.cancelled_at else 'N/A' }}</td>
-                            <td><span class="badge-cancelled">Cancelled</span></td>
-                            <td class="text-end">
+                            <td><span class="badge-status badge-cancelled">Cancelled</span></td>
+                            <td class="text-end pe-3">
                                 <a href="{{ url_for('registrations.detail', id=reg.id) }}" class="btn btn-sm btn-link text-secondary">
-                                    View
+                                    Details &rarr;
                                 </a>
                             </td>
                         </tr>

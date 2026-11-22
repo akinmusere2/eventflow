@@ -1,33 +1,45 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
-    <div>
-        <h2 class="fw-bold mb-1">Dashboard</h2>
-        <p class="text-muted mb-0">Overview of events, attendance, and registration metrics</p>
-    </div>
-    <div class="d-flex gap-2">
-        <a href="{{ url_for('registrations.create') }}" class="btn btn-outline-primary">
-            <i class="bi bi-person-plus me-1"></i> Register Attendee
-        </a>
-        <a href="{{ url_for('events.create') }}" class="btn btn-primary">
-            <i class="bi bi-plus-lg me-1"></i> Create Event
-        </a>
+<!-- Hero Welcome Section -->
+<div class="hero-welcome">
+    <div class="row align-items-center g-3">
+        <div class="col-12 col-lg-8">
+            <span class="badge bg-white text-dark bg-opacity-25 px-3 py-1 rounded-pill small fw-semibold mb-2 d-inline-flex align-items-center gap-1">
+                <i class="bi bi-stars text-warning"></i> Event Management Command Center
+            </span>
+            <h2 class="display-6 fw-bold mb-2">
+                <span id="dynamicGreeting">Welcome back</span>, {{ current_user.username }}! 👋
+            </h2>
+            <p class="text-white-50 mb-0 lead fs-6" style="max-width: 600px;">
+                You are currently monitoring <strong class="text-white">{{ metrics.total_events }} active events</strong> with <strong class="text-white">{{ metrics.total_active_registrations }} confirmed attendees</strong>.
+            </p>
+        </div>
+        <div class="col-12 col-lg-4 text-lg-end">
+            <div class="d-inline-flex gap-2 flex-wrap justify-content-lg-end">
+                <a href="{{ url_for('registrations.create') }}" class="btn btn-success shadow-sm">
+                    <i class="bi bi-person-plus-fill"></i> Register Attendee
+                </a>
+                <a href="{{ url_for('events.create') }}" class="btn btn-outline-light shadow-sm">
+                    <i class="bi bi-plus-lg"></i> Create Event
+                </a>
+            </div>
+        </div>
     </div>
 </div>
 
-<!-- Key Performance Metrics (Module 4) -->
+<!-- Modern KPI Metrics (Module 4) -->
 <div class="row g-3 mb-4">
     <!-- Total Events -->
-    <div class="col-12 col-sm-6 col-xl-3">
-        <div class="card stat-card shadow-sm h-100 p-3">
+    <div class="col-12 col-sm-6 col-xl-3 animate-fade-in-up delay-1">
+        <div class="stat-card-modern h-100">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
-                    <span class="text-muted text-uppercase fw-semibold small">Total Events</span>
-                    <h3 class="fw-bold mt-1 mb-0">{{ metrics.total_events }}</h3>
-                    <small class="text-muted">Active in catalog</small>
+                    <span class="text-muted text-uppercase fw-bold small" style="letter-spacing: 0.05em;">Total Events</span>
+                    <h2 class="fw-bold mt-1 mb-1 text-dark">{{ metrics.total_events }}</h2>
+                    <span class="badge bg-light text-secondary border small">Active Catalog</span>
                 </div>
-                <div class="stat-icon bg-primary-subtle text-primary">
+                <div class="stat-icon-wrapper stat-icon-primary shadow-sm">
                     <i class="bi bi-calendar4-event"></i>
                 </div>
             </div>
@@ -35,31 +47,35 @@
     </div>
 
     <!-- Total Active Registrations -->
-    <div class="col-12 col-sm-6 col-xl-3">
-        <div class="card stat-card stat-success shadow-sm h-100 p-3">
+    <div class="col-12 col-sm-6 col-xl-3 animate-fade-in-up delay-2">
+        <div class="stat-card-modern stat-success h-100">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
-                    <span class="text-muted text-uppercase fw-semibold small">Active Registrations</span>
-                    <h3 class="fw-bold mt-1 mb-0 text-success">{{ metrics.total_active_registrations }}</h3>
-                    <small class="text-muted">Confirmed attendees</small>
+                    <span class="text-muted text-uppercase fw-bold small" style="letter-spacing: 0.05em;">Active Registrations</span>
+                    <h2 class="fw-bold mt-1 mb-1 text-success">{{ metrics.total_active_registrations }}</h2>
+                    <span class="badge bg-success-subtle text-success border border-success-subtle small">
+                        <i class="bi bi-check-circle me-1"></i> Confirmed
+                    </span>
                 </div>
-                <div class="stat-icon bg-success-subtle text-success">
-                    <i class="bi bi-person-check"></i>
+                <div class="stat-icon-wrapper stat-icon-success shadow-sm">
+                    <i class="bi bi-person-check-fill"></i>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Upcoming Events -->
-    <div class="col-12 col-sm-6 col-xl-3">
-        <div class="card stat-card stat-warning shadow-sm h-100 p-3">
+    <div class="col-12 col-sm-6 col-xl-3 animate-fade-in-up delay-3">
+        <div class="stat-card-modern stat-warning h-100">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
-                    <span class="text-muted text-uppercase fw-semibold small">Upcoming Events</span>
-                    <h3 class="fw-bold mt-1 mb-0 text-warning">{{ metrics.upcoming_events_count }}</h3>
-                    <small class="text-muted">Scheduled future events</small>
+                    <span class="text-muted text-uppercase fw-bold small" style="letter-spacing: 0.05em;">Upcoming Events</span>
+                    <h2 class="fw-bold mt-1 mb-1 text-warning">{{ metrics.upcoming_events_count }}</h2>
+                    <span class="badge bg-warning-subtle text-warning border border-warning-subtle small">
+                        <i class="bi bi-clock-history me-1"></i> Scheduled
+                    </span>
                 </div>
-                <div class="stat-icon bg-warning-subtle text-warning">
+                <div class="stat-icon-wrapper stat-icon-warning shadow-sm">
                     <i class="bi bi-hourglass-split"></i>
                 </div>
             </div>
@@ -67,16 +83,18 @@
     </div>
 
     <!-- Full Events -->
-    <div class="col-12 col-sm-6 col-xl-3">
-        <div class="card stat-card stat-danger shadow-sm h-100 p-3">
+    <div class="col-12 col-sm-6 col-xl-3 animate-fade-in-up delay-4">
+        <div class="stat-card-modern stat-danger h-100">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
-                    <span class="text-muted text-uppercase fw-semibold small">Events at Full Capacity</span>
-                    <h3 class="fw-bold mt-1 mb-0 text-danger">{{ metrics.full_events_count }}</h3>
-                    <small class="text-muted">No slots remaining</small>
+                    <span class="text-muted text-uppercase fw-bold small" style="letter-spacing: 0.05em;">Events at Full Capacity</span>
+                    <h2 class="fw-bold mt-1 mb-1 text-danger">{{ metrics.full_events_count }}</h2>
+                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle small">
+                        <i class="bi bi-slash-circle me-1"></i> Sold Out
+                    </span>
                 </div>
-                <div class="stat-icon bg-danger-subtle text-danger">
-                    <i class="bi bi-slash-circle"></i>
+                <div class="stat-icon-wrapper stat-icon-danger shadow-sm">
+                    <i class="bi bi-shield-lock-fill"></i>
                 </div>
             </div>
         </div>
@@ -87,49 +105,68 @@
 <div class="row g-4">
     <!-- Registrations per Event (Module 4) -->
     <div class="col-12 col-lg-8">
-        <div class="card shadow-sm h-100">
-            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                <h5 class="fw-bold mb-0">Registrations per Event</h5>
-                <a href="{{ url_for('events.index') }}" class="btn btn-sm btn-outline-secondary">View All Events</a>
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="p-2 bg-primary-subtle text-primary rounded-3">
+                        <i class="bi bi-bar-chart-fill"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold mb-0">Registrations per Event</h5>
+                        <small class="text-muted">Real-time attendance & occupancy tracking</small>
+                    </div>
+                </div>
+                <a href="{{ url_for('events.index') }}" class="btn btn-sm btn-outline-secondary">
+                    View All <i class="bi bi-arrow-right"></i>
+                </a>
             </div>
             <div class="card-body p-0">
                 {% if metrics.registrations_per_event %}
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
-                        <thead class="table-light">
+                        <thead>
                             <tr>
-                                <th>Event</th>
+                                <th class="ps-4">Event Details</th>
                                 <th>Category</th>
-                                <th>Date</th>
+                                <th>Event Date</th>
                                 <th style="width: 25%;">Occupancy</th>
                                 <th class="text-center">Slots</th>
-                                <th class="text-end">Action</th>
+                                <th class="text-end pe-4">Action</th>
                             </tr>
                         </thead>
                         <tbody>
                             {% for item in metrics.registrations_per_event %}
                             <tr>
-                                <td>
-                                    <div class="fw-bold">
-                                        <a href="{{ url_for('events.detail', id=item.event.id) }}" class="text-decoration-none text-dark">
+                                <td class="ps-4">
+                                    <div class="fw-bold text-dark">
+                                        <a href="{{ url_for('events.detail', id=item.event.id) }}" class="text-decoration-none text-dark hover-primary">
                                             {{ item.event.name }}
                                         </a>
                                     </div>
-                                    <span class="badge bg-secondary font-monospace">{{ item.event.event_code }}</span>
+                                    <span class="badge-code">{{ item.event.event_code }}</span>
                                 </td>
                                 <td>
-                                    <span class="badge bg-light text-dark border">{{ item.event.category.name }}</span>
+                                    {% set cat_name = item.event.category.name|lower %}
+                                    <span class="badge-category 
+                                        {% if 'conf' in cat_name %}badge-cat-conference
+                                        {% elif 'work' in cat_name %}badge-cat-workshop
+                                        {% elif 'sem' in cat_name %}badge-cat-seminar
+                                        {% elif 'web' in cat_name %}badge-cat-webinar
+                                        {% else %}badge-cat-meetup{% endif %}">
+                                        {{ item.event.category.name }}
+                                    </span>
                                 </td>
                                 <td class="small text-muted">
-                                    {{ item.event.event_date.strftime('%b %d, %Y %H:%M') }}
+                                    <i class="bi bi-calendar3 me-1 text-primary"></i>
+                                    {{ item.event.event_date.strftime('%b %d, %Y') }}
                                 </td>
                                 <td>
-                                    <div class="d-flex justify-content-between small mb-1">
+                                    <div class="d-flex justify-content-between small fw-semibold mb-1">
                                         <span><strong>{{ item.active_count }}</strong> / {{ item.capacity }}</span>
-                                        <span>{{ item.occupancy_pct }}%</span>
+                                        <span class="text-muted">{{ item.occupancy_pct }}%</span>
                                     </div>
                                     <div class="progress">
-                                        <div class="progress-bar {{ 'bg-danger' if item.is_full else ('bg-warning' if item.occupancy_pct >= 80 else 'bg-success') }}"
+                                        <div class="progress-bar {% if item.is_full %}progress-bar-danger{% elif item.occupancy_pct >= 80 %}progress-bar-warning{% else %}progress-bar-success{% endif %}"
                                              role="progressbar"
                                              style="width: {{ item.occupancy_pct }}%">
                                         </div>
@@ -137,12 +174,17 @@
                                 </td>
                                 <td class="text-center">
                                     {% if item.is_full %}
-                                        <span class="badge-full">Full</span>
+                                        <span class="badge-status badge-full">
+                                            <i class="bi bi-lock-fill"></i> Full
+                                        </span>
                                     {% else %}
-                                        <span class="badge-active">{{ item.available_slots }} left</span>
+                                        <span class="badge-status badge-active">
+                                            <span class="badge-active-dot"></span>
+                                            {{ item.available_slots }} left
+                                        </span>
                                     {% endif %}
                                 </td>
-                                <td class="text-end">
+                                <td class="text-end pe-4">
                                     <div class="btn-group btn-group-sm">
                                         <a href="{{ url_for('events.detail', id=item.event.id) }}" class="btn btn-outline-secondary" title="View details">
                                             <i class="bi bi-eye"></i>
@@ -163,8 +205,10 @@
                 <div class="empty-state">
                     <div class="empty-state-icon"><i class="bi bi-calendar-x"></i></div>
                     <h5>No Events Created Yet</h5>
-                    <p class="text-muted small">Start organizing by creating your first event.</p>
-                    <a href="{{ url_for('events.create') }}" class="btn btn-primary btn-sm">Create Event</a>
+                    <p class="text-muted small">Start organizing events by creating your first entry.</p>
+                    <a href="{{ url_for('events.create') }}" class="btn btn-primary btn-sm">
+                        <i class="bi bi-plus-lg"></i> Create Event
+                    </a>
                 </div>
                 {% endif %}
             </div>
@@ -173,41 +217,55 @@
 
     <!-- Recent Registration Activity (Module 4) -->
     <div class="col-12 col-lg-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                <h5 class="fw-bold mb-0">Recent Activities</h5>
-                <a href="{{ url_for('registrations.history') }}" class="btn btn-sm btn-outline-secondary">Audit Log</a>
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="p-2 bg-success-subtle text-success rounded-3">
+                        <i class="bi bi-activity"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold mb-0">Recent Activity</h5>
+                        <small class="text-muted">Live registration events</small>
+                    </div>
+                </div>
+                <a href="{{ url_for('registrations.history') }}" class="btn btn-sm btn-outline-secondary">
+                    Log <i class="bi bi-arrow-right"></i>
+                </a>
             </div>
             <div class="card-body p-0">
                 {% if metrics.recent_registrations %}
-                <ul class="list-group list-group-flush">
+                <div class="list-group list-group-flush">
                     {% for reg in metrics.recent_registrations %}
-                    <li class="list-group-item p-3">
+                    <div class="list-group-item p-3 border-bottom border-light">
                         <div class="d-flex justify-content-between align-items-start mb-1">
-                            <span class="fw-semibold text-truncate" style="max-width: 170px;" title="{{ reg.attendee_name }}">
+                            <span class="fw-bold text-dark text-truncate" style="max-width: 170px;" title="{{ reg.attendee_name }}">
                                 {{ reg.attendee_name }}
                             </span>
                             {% if reg.status == 'ACTIVE' %}
-                                <span class="badge-active small">Active</span>
+                                <span class="badge-status badge-active">
+                                    <span class="badge-active-dot"></span> Active
+                                </span>
                             {% else %}
-                                <span class="badge-cancelled small">Cancelled</span>
+                                <span class="badge-status badge-cancelled">
+                                    <i class="bi bi-x-circle-fill"></i> Cancelled
+                                </span>
                             {% endif %}
                         </div>
                         <div class="small text-muted mb-1 text-truncate" title="{{ reg.event.name }}">
-                            <i class="bi bi-calendar-event me-1"></i>{{ reg.event.name }}
+                            <i class="bi bi-calendar-event text-primary me-1"></i>{{ reg.event.name }}
                         </div>
-                        <div class="small text-muted d-flex justify-content-between">
-                            <span><i class="bi bi-envelope me-1"></i>{{ reg.attendee_email }}</span>
-                            <span>{{ reg.registration_date.strftime('%b %d, %H:%M') }}</span>
+                        <div class="small text-muted d-flex justify-content-between align-items-center pt-1 border-top border-light">
+                            <span class="text-truncate" style="max-width: 180px;"><i class="bi bi-envelope me-1"></i>{{ reg.attendee_email }}</span>
+                            <span class="text-secondary font-monospace small">{{ reg.registration_date.strftime('%b %d, %H:%M') }}</span>
                         </div>
-                    </li>
+                    </div>
                     {% endfor %}
-                </ul>
+                </div>
                 {% else %}
-                <div class="empty-state py-4">
+                <div class="empty-state py-5">
                     <div class="empty-state-icon"><i class="bi bi-inbox"></i></div>
                     <h6>No Recent Activity</h6>
-                    <p class="text-muted small">Registration logs will appear here as attendees sign up.</p>
+                    <p class="text-muted small">Registrations and cancellations will appear here in real-time.</p>
                 </div>
                 {% endif %}
             </div>

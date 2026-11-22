@@ -1,91 +1,103 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="row justify-content-center py-3">
+<div class="row justify-content-center py-4">
     <div class="col-12 col-lg-8">
         <div class="card shadow-sm border-0">
-            <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+            <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
                 <div class="d-flex align-items-center gap-2">
-                    <h4 class="fw-bold mb-0">Registration #{{ registration.id }}</h4>
+                    <h4 class="fw-bold mb-0">Registration Record #{{ registration.id }}</h4>
                     {% if registration.status == 'ACTIVE' %}
-                        <span class="badge-active">Active</span>
+                        <span class="badge-status badge-active">
+                            <span class="badge-active-dot"></span> Active
+                        </span>
                     {% else %}
-                        <span class="badge-cancelled">Cancelled</span>
+                        <span class="badge-status badge-cancelled">
+                            <i class="bi bi-x-circle-fill"></i> Cancelled
+                        </span>
                     {% endif %}
                 </div>
                 <a href="{{ url_for('registrations.index') }}" class="btn btn-sm btn-outline-secondary">
-                    <i class="bi bi-arrow-left me-1"></i> Back to Attendees
+                    <i class="bi bi-arrow-left"></i> Back to Attendees
                 </a>
             </div>
-            <div class="card-body p-4">
+            <div class="card-body p-4 p-md-5">
                 <div class="row g-4">
                     <!-- Attendee Details -->
-                    <div class="col-12 col-md-6 border-end">
-                        <h6 class="text-uppercase text-muted fw-bold small mb-3">Attendee Information</h6>
+                    <div class="col-12 col-md-6 border-end-md">
+                        <h6 class="text-uppercase text-muted fw-bold small mb-3">
+                            <i class="bi bi-person-badge text-primary me-1"></i> Attendee Information
+                        </h6>
                         <div class="mb-3">
-                            <span class="text-muted small d-block">Full Name</span>
-                            <span class="fs-5 fw-semibold">{{ registration.attendee_name }}</span>
+                            <span class="text-muted small d-block mb-1">Full Name</span>
+                            <span class="fs-5 fw-bold text-dark">{{ registration.attendee_name }}</span>
                         </div>
                         <div class="mb-3">
-                            <span class="text-muted small d-block">Email Address</span>
-                            <span><i class="bi bi-envelope text-muted me-1"></i>{{ registration.attendee_email }}</span>
+                            <span class="text-muted small d-block mb-1">Email Address</span>
+                            <span class="text-secondary"><i class="bi bi-envelope me-1 text-muted"></i>{{ registration.attendee_email }}</span>
                         </div>
                         <div class="mb-3">
-                            <span class="text-muted small d-block">Registered At</span>
-                            <span><i class="bi bi-clock text-muted me-1"></i>{{ registration.registration_date.strftime('%B %d, %Y at %H:%M') }}</span>
+                            <span class="text-muted small d-block mb-1">Registration Timestamp</span>
+                            <span class="text-secondary"><i class="bi bi-clock-history me-1 text-muted"></i>{{ registration.registration_date.strftime('%B %d, %Y at %H:%M') }}</span>
                         </div>
                         {% if registration.status == 'CANCELLED' %}
-                        <div class="mb-3">
-                            <span class="text-muted small d-block text-danger">Cancelled At</span>
-                            <span class="text-danger"><i class="bi bi-x-circle me-1"></i>{{ registration.cancelled_at.strftime('%B %d, %Y at %H:%M') if registration.cancelled_at else 'N/A' }}</span>
+                        <div class="p-3 bg-danger-subtle rounded-3 border border-danger-subtle mt-3">
+                            <span class="text-danger small fw-semibold d-block mb-1">Cancellation Recorded</span>
+                            <strong class="text-danger"><i class="bi bi-x-circle me-1"></i>{{ registration.cancelled_at.strftime('%B %d, %Y at %H:%M') if registration.cancelled_at else 'N/A' }}</strong>
                         </div>
                         {% endif %}
                     </div>
 
                     <!-- Event Details -->
                     <div class="col-12 col-md-6">
-                        <h6 class="text-uppercase text-muted fw-bold small mb-3">Event Information</h6>
+                        <h6 class="text-uppercase text-muted fw-bold small mb-3">
+                            <i class="bi bi-calendar-event text-primary me-1"></i> Registered Event
+                        </h6>
                         <div class="mb-3">
-                            <span class="text-muted small d-block">Event Name</span>
-                            <a href="{{ url_for('events.detail', id=registration.event.id) }}" class="fw-bold text-decoration-none fs-5">
+                            <span class="text-muted small d-block mb-1">Event Name</span>
+                            <a href="{{ url_for('events.detail', id=registration.event.id) }}" class="fw-bold text-dark text-decoration-none fs-5 hover-primary">
                                 {{ registration.event.name }}
                             </a>
                         </div>
                         <div class="mb-3">
-                            <span class="text-muted small d-block">Event Code & Category</span>
-                            <span class="badge bg-secondary font-monospace">{{ registration.event.event_code }}</span>
-                            <span class="badge bg-light text-dark border ms-1">{{ registration.event.category.name }}</span>
-                            {% if registration.event.is_deleted %}
-                                <span class="badge bg-warning text-dark ms-1">Archived Event</span>
-                            {% endif %}
+                            <span class="text-muted small d-block mb-1">Event Code & Category</span>
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                <span class="badge-code">{{ registration.event.event_code }}</span>
+                                <span class="badge bg-light text-dark border">{{ registration.event.category.name }}</span>
+                                {% if registration.event.is_deleted %}
+                                    <span class="badge bg-danger text-white">Archived</span>
+                                {% endif %}
+                            </div>
                         </div>
                         <div class="mb-3">
-                            <span class="text-muted small d-block">Venue & Schedule</span>
-                            <div><i class="bi bi-geo-alt text-danger me-1"></i>{{ registration.event.venue }}</div>
-                            <div class="small text-muted"><i class="bi bi-calendar3 text-primary me-1"></i>{{ registration.event.event_date.strftime('%b %d, %Y at %H:%M') }}</div>
+                            <span class="text-muted small d-block mb-1">Scheduled Venue</span>
+                            <div class="text-secondary small"><i class="bi bi-geo-alt-fill text-danger me-1"></i>{{ registration.event.venue }}</div>
+                            <div class="text-secondary small mt-1"><i class="bi bi-calendar3 text-primary me-1"></i>{{ registration.event.event_date.strftime('%A, %b %d, %Y at %H:%M') }}</div>
                         </div>
                     </div>
 
                     <!-- Notes -->
                     {% if registration.notes %}
-                    <div class="col-12 border-top pt-3">
+                    <div class="col-12 border-top pt-4">
                         <h6 class="text-uppercase text-muted fw-bold small mb-2">Registration Notes / Remarks</h6>
-                        <p class="text-muted bg-light p-3 rounded mb-0">{{ registration.notes }}</p>
+                        <div class="p-3 bg-light rounded-3 border border-light text-secondary">
+                            {{ registration.notes }}
+                        </div>
                     </div>
                     {% endif %}
                 </div>
 
                 <!-- Action Footer -->
-                <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+                <div class="d-flex justify-content-between align-items-center mt-5 pt-3 border-top">
                     <a href="{{ url_for('registrations.index') }}" class="btn btn-outline-secondary">
-                        <i class="bi bi-arrow-left me-1"></i> Return to Directory
+                        <i class="bi bi-arrow-left"></i> Return to Directory
                     </a>
                     {% if registration.status == 'ACTIVE' and current_user.is_authenticated %}
                     <form method="POST" action="{{ url_for('registrations.cancel', id=registration.id) }}"
-                          onsubmit="return confirm('Are you sure you want to cancel this registration? A registration slot will be freed.');">
+                          onsubmit="return confirm('Are you sure you want to cancel this registration? An event capacity slot will be restored.');">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-                        <button type="submit" class="btn btn-danger">
-                            <i class="bi bi-x-circle me-1"></i> Cancel Registration
+                        <button type="submit" class="btn btn-danger shadow-sm">
+                            <i class="bi bi-x-circle-fill"></i> Cancel Registration
                         </button>
                     </form>
                     {% endif %}

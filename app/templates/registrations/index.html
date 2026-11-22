@@ -1,36 +1,38 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
     <div>
-        <h2 class="fw-bold mb-1">Attendees & Registrations</h2>
-        <p class="text-muted mb-0">Manage all event attendees, registration statuses, and cancellations</p>
+        <h2 class="fw-bold mb-1 tracking-tight">Attendees Directory</h2>
+        <p class="text-muted mb-0">Manage and monitor all attendee registrations and cancellation states</p>
     </div>
     {% if current_user.is_authenticated %}
     <div>
-        <a href="{{ url_for('registrations.create') }}" class="btn btn-primary">
-            <i class="bi bi-person-plus me-1"></i> Register Attendee
+        <a href="{{ url_for('registrations.create') }}" class="btn btn-primary shadow-sm">
+            <i class="bi bi-person-plus-fill"></i> Register Attendee
         </a>
     </div>
     {% endif %}
 </div>
 
-<!-- Filters Card -->
-<div class="card shadow-sm mb-4">
-    <div class="card-body p-3">
+<!-- Search & Filters Toolbar -->
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body p-3 p-md-4">
         <form method="GET" action="{{ url_for('registrations.index') }}" class="row g-3 align-items-center">
             <!-- Search -->
             <div class="col-12 col-md-5">
+                <label class="form-label small text-muted">Search Attendee or Event</label>
                 <div class="input-group">
                     <span class="input-group-text"><i class="bi bi-search"></i></span>
-                    <input type="text" name="q" class="form-control" placeholder="Search by attendee name, email, or event..." value="{{ search_term or '' }}">
+                    <input type="text" name="q" class="form-control" placeholder="Search by name, email, or event code..." value="{{ search_term or '' }}">
                 </div>
             </div>
 
             <!-- Event Filter -->
             <div class="col-12 col-sm-6 col-md-4">
+                <label class="form-label small text-muted">Filter by Event</label>
                 <select name="event_id" class="form-select">
-                    <option value="">All Events</option>
+                    <option value="">All Nigerian Events</option>
                     {% for ev in events %}
                         <option value="{{ ev.id }}" {{ 'selected' if selected_event_id == ev.id }}>{{ ev.name }} ({{ ev.event_code }})</option>
                     {% endfor %}
@@ -39,6 +41,7 @@
 
             <!-- Status Filter -->
             <div class="col-12 col-sm-6 col-md-2">
+                <label class="form-label small text-muted">Status</label>
                 <select name="status" class="form-select">
                     <option value="">All Statuses</option>
                     <option value="ACTIVE" {{ 'selected' if selected_status == 'ACTIVE' }}>Active</option>
@@ -47,13 +50,13 @@
             </div>
 
             <!-- Buttons -->
-            <div class="col-12 col-md-1 d-flex gap-2">
-                <button type="submit" class="btn btn-primary w-100" title="Filter">
-                    <i class="bi bi-filter"></i>
+            <div class="col-12 col-md-1 d-flex gap-2 align-self-end">
+                <button type="submit" class="btn btn-primary w-100" title="Apply Filter">
+                    <i class="bi bi-funnel-fill"></i>
                 </button>
                 {% if search_term or selected_event_id or selected_status %}
-                <a href="{{ url_for('registrations.index') }}" class="btn btn-outline-secondary" title="Clear">
-                    <i class="bi bi-x-circle"></i>
+                <a href="{{ url_for('registrations.index') }}" class="btn btn-outline-secondary" title="Clear Filters">
+                    <i class="bi bi-x-lg"></i>
                 </a>
                 {% endif %}
             </div>
@@ -61,60 +64,68 @@
     </div>
 </div>
 
-<!-- Registrations Table -->
-<div class="card shadow-sm">
+<!-- Attendees Table Card -->
+<div class="card shadow-sm border-0">
     <div class="card-body p-0">
         {% if registrations %}
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
-                <thead class="table-light">
+                <thead>
                     <tr>
-                        <th>Attendee</th>
+                        <th class="ps-4">Attendee Name</th>
                         <th>Email Address</th>
-                        <th>Event</th>
-                        <th>Registration Date</th>
+                        <th>Registered Event</th>
+                        <th>Date & Time</th>
                         <th>Status</th>
-                        <th class="text-end">Actions</th>
+                        <th class="text-end pe-4">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for reg in registrations %}
                     <tr>
-                        <td class="fw-semibold">
-                            <a href="{{ url_for('registrations.detail', id=reg.id) }}" class="text-decoration-none text-dark">
+                        <td class="ps-4 fw-bold text-dark">
+                            <a href="{{ url_for('registrations.detail', id=reg.id) }}" class="text-decoration-none text-dark hover-primary">
                                 {{ reg.attendee_name }}
                             </a>
                         </td>
-                        <td>{{ reg.attendee_email }}</td>
+                        <td>
+                            <span class="text-secondary"><i class="bi bi-envelope me-1 text-muted"></i>{{ reg.attendee_email }}</span>
+                        </td>
                         <td>
                             <div>
-                                <a href="{{ url_for('events.detail', id=reg.event.id) }}" class="text-decoration-none fw-semibold">
+                                <a href="{{ url_for('events.detail', id=reg.event.id) }}" class="text-decoration-none fw-semibold text-dark hover-primary">
                                     {{ reg.event.name }}
                                 </a>
                             </div>
-                            <span class="badge bg-secondary font-monospace small">{{ reg.event.event_code }}</span>
+                            <span class="badge-code">{{ reg.event.event_code }}</span>
                             {% if reg.event.is_deleted %}
-                                <span class="badge bg-warning text-dark small">Archived Event</span>
+                                <span class="badge bg-danger small text-white">Archived Event</span>
                             {% endif %}
                         </td>
-                        <td class="small text-muted">{{ reg.registration_date.strftime('%b %d, %Y %H:%M') }}</td>
+                        <td class="small text-muted">
+                            {{ reg.registration_date.strftime('%b %d, %Y at %H:%M') }}
+                        </td>
                         <td>
                             {% if reg.status == 'ACTIVE' %}
-                                <span class="badge-active">Active</span>
+                                <span class="badge-status badge-active">
+                                    <span class="badge-active-dot"></span> Active
+                                </span>
                             {% else %}
-                                <span class="badge-cancelled">Cancelled</span>
+                                <span class="badge-status badge-cancelled">
+                                    <i class="bi bi-x-circle-fill"></i> Cancelled
+                                </span>
                             {% endif %}
                         </td>
-                        <td class="text-end">
+                        <td class="text-end pe-4">
                             <a href="{{ url_for('registrations.detail', id=reg.id) }}" class="btn btn-sm btn-outline-secondary me-1" title="View details">
-                                <i class="bi bi-eye"></i>
+                                <i class="bi bi-eye"></i> Details
                             </a>
                             {% if reg.status == 'ACTIVE' and current_user.is_authenticated %}
                             <form method="POST" action="{{ url_for('registrations.cancel', id=reg.id) }}" class="d-inline"
-                                  onsubmit="return confirm('Cancel this registration? This will restore an available slot for this event.');">
+                                  onsubmit="return confirm('Cancel registration for {{ reg.attendee_name }}? An event slot will be freed up immediately.');">
                                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-                                <button type="submit" class="btn btn-sm btn-outline-warning" title="Cancel registration">
-                                    <i class="bi bi-x-circle me-1"></i> Cancel
+                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Cancel registration">
+                                    <i class="bi bi-x-circle"></i> Cancel
                                 </button>
                             </form>
                             {% endif %}
@@ -127,11 +138,11 @@
         {% else %}
         <div class="empty-state">
             <div class="empty-state-icon"><i class="bi bi-people"></i></div>
-            <h5>No Registrations Found</h5>
-            <p class="text-muted small">No registration records matched your criteria.</p>
+            <h5 class="fw-bold mb-2">No Attendees Found</h5>
+            <p class="text-muted small mb-4">No attendee registrations match your query or filter criteria.</p>
             {% if current_user.is_authenticated %}
             <a href="{{ url_for('registrations.create') }}" class="btn btn-primary btn-sm">
-                <i class="bi bi-person-plus me-1"></i> Register Attendee
+                <i class="bi bi-person-plus-fill"></i> Register New Attendee
             </a>
             {% endif %}
         </div>

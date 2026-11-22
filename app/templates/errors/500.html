@@ -1,16 +1,21 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="row justify-content-center py-5">
+<div class="row justify-content-center align-items-center py-5">
     <div class="col-12 col-md-8 col-lg-6 text-center">
-        <div class="display-1 fw-bold text-danger mb-3">500</div>
-        <h3 class="fw-bold mb-3">Internal Server Error</h3>
-        <p class="text-muted mb-4">
-            An unexpected error occurred while processing your request. Please try again later or contact your system administrator.
+        <div class="display-1 fw-extrabold text-danger mb-2" style="font-size: 6rem; line-height: 1;">500</div>
+        <h3 class="fw-bold tracking-tight mb-3">Unexpected System Error</h3>
+        <p class="text-muted mb-4 lead fs-6 mx-auto" style="max-width: 450px;">
+            An internal server error occurred while processing your request. Please try refreshing or returning to the dashboard.
         </p>
-        <a href="{{ url_for('dashboard.index') if current_user.is_authenticated else url_for('events.index') }}" class="btn btn-primary px-4">
-            <i class="bi bi-house-door me-1"></i> Return Home
-        </a>
+        <div class="d-flex justify-content-center gap-2">
+            <a href="{{ url_for('dashboard.index') if current_user.is_authenticated else url_for('events.index') }}" class="btn btn-primary px-4 shadow-sm">
+                <i class="bi bi-house-door-fill"></i> Return Home
+            </a>
+            <button onclick="window.location.reload()" class="btn btn-outline-secondary px-4">
+                <i class="bi bi-arrow-clockwise"></i> Try Again
+            </button>
+        </div>
     </div>
 </div>
 {% endblock %}

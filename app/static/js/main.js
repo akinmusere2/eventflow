@@ -1,24 +1,71 @@
-// JavaScript interactions for EventFlow
+// ==========================================================================
+// EventFlow - Interactive UI & UX Enhancements
+// ==========================================================================
+
 document.addEventListener('DOMContentLoaded', () => {
-    // Auto-dismiss alert banners after 5 seconds
+    // 1. Initialize Bootstrap Tooltips
+    const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+    [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
+
+    // 2. Auto-dismiss flash alerts with smooth fade
     const alerts = document.querySelectorAll('.alert-dismissible');
     alerts.forEach(alert => {
         setTimeout(() => {
-            const bsAlert = bootstrap.Alert.getOrCreateInstance(alert);
-            if (bsAlert) {
-                bsAlert.close();
-            }
-        }, 6000);
+            alert.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+            alert.style.opacity = '0';
+            alert.style.transform = 'translateY(-10px)';
+            setTimeout(() => {
+                const bsAlert = bootstrap.Alert.getOrCreateInstance(alert);
+                if (bsAlert) bsAlert.close();
+            }, 400);
+        }, 5500);
     });
 
-    // Confirmation on deletion or cancellation
-    const confirmActions = document.querySelectorAll('[data-confirm]');
-    confirmActions.forEach(el => {
-        el.addEventListener('click', (e) => {
-            const msg = el.getAttribute('data-confirm') || 'Are you sure you want to perform this action?';
-            if (!confirm(msg)) {
+    // 3. Confirm prompts for destructive actions
+    const confirmButtons = document.querySelectorAll('[data-confirm]');
+    confirmButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const message = btn.getAttribute('data-confirm') || 'Are you sure you want to proceed with this action?';
+            if (!confirm(message)) {
                 e.preventDefault();
+                e.stopPropagation();
             }
         });
     });
+
+    // 4. Password Visibility Toggle
+    const togglePasswordBtns = document.querySelectorAll('.toggle-password-visibility');
+    togglePasswordBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-target');
+            const input = document.getElementById(targetId);
+            const icon = btn.querySelector('i');
+            if (input) {
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    if (icon) {
+                        icon.classList.remove('bi-eye');
+                        icon.classList.add('bi-eye-slash');
+                    }
+                } else {
+                    input.type = 'password';
+                    if (icon) {
+                        icon.classList.remove('bi-eye-slash');
+                        icon.classList.add('bi-eye');
+                    }
+                }
+            }
+        });
+    });
+
+    // 5. Dynamic Time Greeting on Dashboard
+    const greetingEl = document.getElementById('dynamicGreeting');
+    if (greetingEl) {
+        const hour = new Date().getHours();
+        let greeting = 'Good day';
+        if (hour < 12) greeting = 'Good morning';
+        else if (hour < 17) greeting = 'Good afternoon';
+        else greeting = 'Good evening';
+        greetingEl.textContent = greeting;
+    }
 });
