@@ -1,34 +1,38 @@
 {% extends "base.html" %}
 
 {% block content %}
-<!-- Hero Welcome Section -->
-<div class="hero-welcome">
-    <div class="row align-items-center g-3">
-        <div class="col-12 col-lg-8">
-            <span class="badge bg-white text-dark bg-opacity-25 px-3 py-1 rounded-pill small fw-semibold mb-2 d-inline-flex align-items-center gap-1">
-                <i class="bi bi-stars text-warning"></i> Event Management Command Center
-            </span>
-            <h2 class="display-6 fw-bold mb-2">
-                <span id="dynamicGreeting">Welcome back</span>, {{ current_user.username }}! 👋
-            </h2>
-            <p class="text-white-50 mb-0 lead fs-6" style="max-width: 600px;">
-                You are currently monitoring <strong class="text-white">{{ metrics.total_events }} active events</strong> with <strong class="text-white">{{ metrics.total_active_registrations }} confirmed attendees</strong>.
-            </p>
-        </div>
-        <div class="col-12 col-lg-4 text-lg-end">
-            <div class="d-inline-flex gap-2 flex-wrap justify-content-lg-end">
-                <a href="{{ url_for('registrations.create') }}" class="btn btn-success shadow-sm">
-                    <i class="bi bi-person-plus-fill"></i> Register Attendee
-                </a>
-                <a href="{{ url_for('events.create') }}" class="btn btn-outline-light shadow-sm">
-                    <i class="bi bi-plus-lg"></i> Create Event
-                </a>
+<!-- Executive Dashboard Header -->
+<div class="card border-0 shadow-sm mb-4 overflow-hidden" style="background: linear-gradient(135deg, #1e1b4b 0%, #2e1065 50%, #4338ca 100%); border-radius: 20px;">
+    <div class="card-body p-4 p-md-5 text-white position-relative">
+        <div style="position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; background: radial-gradient(circle, rgba(168, 85, 247, 0.3) 0%, transparent 70%); pointer-events: none;"></div>
+
+        <div class="row align-items-center g-3 position-relative">
+            <div class="col-12 col-lg-8">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-white bg-opacity-15 border border-white border-opacity-20 text-white small fw-bold mb-3">
+                    <span class="fs-6">⚡</span> Executive Operations Center
+                </div>
+                <h1 class="display-6 fw-extrabold tracking-tight mb-2">
+                    <span id="dynamicGreeting">Welcome back</span>, {{ current_user.username }}! 👋
+                </h1>
+                <p class="text-white-50 mb-0 lead fs-6" style="max-width: 650px;">
+                    Centralized command monitoring <strong class="text-white">{{ metrics.total_events }} active Nigerian events</strong> with <strong class="text-white">{{ metrics.total_active_registrations }} confirmed attendees</strong>.
+                </p>
+            </div>
+            <div class="col-12 col-lg-4 text-lg-end">
+                <div class="d-inline-flex gap-2 flex-wrap justify-content-lg-end">
+                    <a href="{{ url_for('registrations.create') }}" class="btn btn-success btn-lg shadow-sm">
+                        <i class="bi bi-person-plus-fill"></i> Register Attendee
+                    </a>
+                    <a href="{{ url_for('events.create') }}" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-plus-lg"></i> New Event
+                    </a>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Modern KPI Metrics (Module 4) -->
+<!-- Modern 4-KPI Grid (Module 4) -->
 <div class="row g-3 mb-4">
     <!-- Total Events -->
     <div class="col-12 col-sm-6 col-xl-3 animate-fade-in-up delay-1">
@@ -36,7 +40,7 @@
             <div class="d-flex align-items-center justify-content-between">
                 <div>
                     <span class="text-muted text-uppercase fw-bold small" style="letter-spacing: 0.05em;">Total Events</span>
-                    <h2 class="fw-bold mt-1 mb-1 text-dark">{{ metrics.total_events }}</h2>
+                    <h2 class="display-6 fw-bold mt-1 mb-1 text-dark">{{ metrics.total_events }}</h2>
                     <span class="badge bg-light text-secondary border small">Active Catalog</span>
                 </div>
                 <div class="stat-icon-wrapper stat-icon-primary shadow-sm">
@@ -52,9 +56,9 @@
             <div class="d-flex align-items-center justify-content-between">
                 <div>
                     <span class="text-muted text-uppercase fw-bold small" style="letter-spacing: 0.05em;">Active Registrations</span>
-                    <h2 class="fw-bold mt-1 mb-1 text-success">{{ metrics.total_active_registrations }}</h2>
+                    <h2 class="display-6 fw-bold mt-1 mb-1 text-success">{{ metrics.total_active_registrations }}</h2>
                     <span class="badge bg-success-subtle text-success border border-success-subtle small">
-                        <i class="bi bi-check-circle me-1"></i> Confirmed
+                        <i class="bi bi-check-circle-fill me-1"></i> Confirmed Seats
                     </span>
                 </div>
                 <div class="stat-icon-wrapper stat-icon-success shadow-sm">
@@ -70,7 +74,7 @@
             <div class="d-flex align-items-center justify-content-between">
                 <div>
                     <span class="text-muted text-uppercase fw-bold small" style="letter-spacing: 0.05em;">Upcoming Events</span>
-                    <h2 class="fw-bold mt-1 mb-1 text-warning">{{ metrics.upcoming_events_count }}</h2>
+                    <h2 class="display-6 fw-bold mt-1 mb-1 text-warning">{{ metrics.upcoming_events_count }}</h2>
                     <span class="badge bg-warning-subtle text-warning border border-warning-subtle small">
                         <i class="bi bi-clock-history me-1"></i> Scheduled
                     </span>
@@ -82,43 +86,45 @@
         </div>
     </div>
 
-    <!-- Full Events -->
+    <!-- Events at Full Capacity -->
     <div class="col-12 col-sm-6 col-xl-3 animate-fade-in-up delay-4">
         <div class="stat-card-modern stat-danger h-100">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
                     <span class="text-muted text-uppercase fw-bold small" style="letter-spacing: 0.05em;">Events at Full Capacity</span>
-                    <h2 class="fw-bold mt-1 mb-1 text-danger">{{ metrics.full_events_count }}</h2>
+                    <h2 class="display-6 fw-bold mt-1 mb-1 text-danger">{{ metrics.full_events_count }}</h2>
                     <span class="badge bg-danger-subtle text-danger border border-danger-subtle small">
-                        <i class="bi bi-slash-circle me-1"></i> Sold Out
+                        <i class="bi bi-shield-lock-fill me-1"></i> Sold Out
                     </span>
                 </div>
                 <div class="stat-icon-wrapper stat-icon-danger shadow-sm">
-                    <i class="bi bi-shield-lock-fill"></i>
+                    <i class="bi bi-lock-fill"></i>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Main Dashboard Content -->
+<!-- Main Operational Layout -->
 <div class="row g-4">
-    <!-- Registrations per Event (Module 4) -->
+    <!-- Left Column: Registrations per Event (Module 4) -->
     <div class="col-12 col-lg-8">
         <div class="card shadow-sm h-100 border-0">
-            <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+            <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
                 <div class="d-flex align-items-center gap-2">
                     <div class="p-2 bg-primary-subtle text-primary rounded-3">
                         <i class="bi bi-bar-chart-fill"></i>
                     </div>
                     <div>
-                        <h5 class="fw-bold mb-0">Registrations per Event</h5>
-                        <small class="text-muted">Real-time attendance & occupancy tracking</small>
+                        <h5 class="fw-bold mb-0">Event Attendance & Occupancy Matrix</h5>
+                        <small class="text-muted">Real-time capacity tracking across Nigerian venues</small>
                     </div>
                 </div>
-                <a href="{{ url_for('events.index') }}" class="btn btn-sm btn-outline-secondary">
-                    View All <i class="bi bi-arrow-right"></i>
-                </a>
+                <div class="d-flex gap-2">
+                    <a href="{{ url_for('events.index') }}" class="btn btn-sm btn-outline-secondary">
+                        View Directory <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
             </div>
             <div class="card-body p-0">
                 {% if metrics.registrations_per_event %}
@@ -128,10 +134,10 @@
                             <tr>
                                 <th class="ps-4">Event Details</th>
                                 <th>Category</th>
-                                <th>Event Date</th>
+                                <th>Schedule</th>
                                 <th style="width: 25%;">Occupancy</th>
-                                <th class="text-center">Slots</th>
-                                <th class="text-end pe-4">Action</th>
+                                <th class="text-center">Availability</th>
+                                <th class="text-end pe-4">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -175,18 +181,18 @@
                                 <td class="text-center">
                                     {% if item.is_full %}
                                         <span class="badge-status badge-full">
-                                            <i class="bi bi-lock-fill"></i> Full
+                                            <i class="bi bi-lock-fill"></i> Sold Out
                                         </span>
                                     {% else %}
                                         <span class="badge-status badge-active">
                                             <span class="badge-active-dot"></span>
-                                            {{ item.available_slots }} left
+                                            {{ item.available_slots }} slots left
                                         </span>
                                     {% endif %}
                                 </td>
                                 <td class="text-end pe-4">
                                     <div class="btn-group btn-group-sm">
-                                        <a href="{{ url_for('events.detail', id=item.event.id) }}" class="btn btn-outline-secondary" title="View details">
+                                        <a href="{{ url_for('events.detail', id=item.event.id) }}" class="btn btn-outline-secondary" title="View event details">
                                             <i class="bi bi-eye"></i>
                                         </a>
                                         {% if not item.is_full %}
@@ -204,8 +210,8 @@
                 {% else %}
                 <div class="empty-state">
                     <div class="empty-state-icon"><i class="bi bi-calendar-x"></i></div>
-                    <h5>No Events Created Yet</h5>
-                    <p class="text-muted small">Start organizing events by creating your first entry.</p>
+                    <h5>No Events in Catalog</h5>
+                    <p class="text-muted small">Begin organizing by creating your first event.</p>
                     <a href="{{ url_for('events.create') }}" class="btn btn-primary btn-sm">
                         <i class="bi bi-plus-lg"></i> Create Event
                     </a>
@@ -215,7 +221,7 @@
         </div>
     </div>
 
-    <!-- Recent Registration Activity (Module 4) -->
+    <!-- Right Column: Recent Activities & Shortcuts -->
     <div class="col-12 col-lg-4">
         <div class="card shadow-sm h-100 border-0">
             <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
@@ -224,12 +230,12 @@
                         <i class="bi bi-activity"></i>
                     </div>
                     <div>
-                        <h5 class="fw-bold mb-0">Recent Activity</h5>
-                        <small class="text-muted">Live registration events</small>
+                        <h5 class="fw-bold mb-0">Live Activity Feed</h5>
+                        <small class="text-muted">Recent attendee actions</small>
                     </div>
                 </div>
                 <a href="{{ url_for('registrations.history') }}" class="btn btn-sm btn-outline-secondary">
-                    Log <i class="bi bi-arrow-right"></i>
+                    Audit Log <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
             <div class="card-body p-0">

@@ -80,3 +80,12 @@ def test_dashboard_view_authenticated(auth_client):
     assert b'Active Registrations' in response.data
     assert b'Upcoming Events' in response.data
     assert b'Events at Full Capacity' in response.data
+
+
+def test_public_homepage_rendering(client, sample_event):
+    """Test that public homepage renders successfully with featured events and branding."""
+    response = client.get('/')
+    assert response.status_code == 200
+    assert b'Empowering Africa' in response.data
+    assert b'Explore All Events' in response.data
+    assert b'CONF-2026' in response.data

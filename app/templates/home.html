@@ -1,0 +1,272 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="py-5 text-center position-relative overflow-hidden mb-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-10 col-xl-9">
+            <!-- Region Badge -->
+            <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-primary bg-opacity-10 border border-primary border-opacity-25 text-primary small fw-bold mb-3 animate-fade-in-up">
+                <span class="fs-6">🇳🇬</span> Nigeria's Premier Event Registration & Capacity Management System
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="display-4 fw-extrabold tracking-tight mb-3 text-dark animate-fade-in-up delay-1">
+                Empowering Africa's Leading <span class="brand-gradient-text">Summits & Conferences</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="lead text-secondary mx-auto mb-4 animate-fade-in-up delay-2" style="max-width: 720px; font-size: 1.15rem; line-height: 1.7;">
+                From <strong>Lagos</strong> to <strong>Abuja</strong>, <strong>Port Harcourt</strong>, and beyond: seamlessly track attendee registrations in real-time, enforce maximum capacities, block duplicate entries, and preserve complete audit trails.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="d-flex justify-content-center gap-3 flex-wrap mb-5 animate-fade-in-up delay-3">
+                <a href="{{ url_for('events.index') }}" class="btn btn-primary btn-lg shadow-lg">
+                    <i class="bi bi-compass"></i> Explore All Events
+                </a>
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('dashboard.index') }}" class="btn btn-outline-primary btn-lg">
+                    <i class="bi bi-grid-fill"></i> Go to Dashboard
+                </a>
+                {% else %}
+                <a href="{{ url_for('auth.login') }}" class="btn btn-outline-secondary btn-lg">
+                    <i class="bi bi-shield-lock"></i> Organizer Sign In
+                </a>
+                {% endif %}
+            </div>
+
+            <!-- Homepage Quick Search Bar -->
+            <div class="card shadow-lg border-0 mx-auto p-2 glass-card animate-fade-in-up delay-4" style="max-width: 650px; border-radius: 16px;">
+                <form method="GET" action="{{ url_for('events.index') }}" class="d-flex gap-2">
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent border-0 text-muted ps-3">
+                            <i class="bi bi-search fs-5"></i>
+                        </span>
+                        <input type="text" name="q" class="form-control border-0 bg-transparent fs-6" placeholder="Search by city, keyword, or event code (e.g. Lagos, Python, NFW-2026)...">
+                    </div>
+                    <button type="submit" class="btn btn-primary px-4 rounded-3 text-nowrap">
+                        Search Events
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Live Stats Ticker -->
+<section class="container mb-5">
+    <div class="row g-3">
+        <div class="col-6 col-md-3">
+            <div class="card stat-card-modern text-center p-3 h-100">
+                <h3 class="fw-bold mb-0 text-primary">{{ metrics.total_events }}+</h3>
+                <span class="small text-muted fw-semibold">Active Nigerian Events</span>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card stat-card-modern stat-success text-center p-3 h-100">
+                <h3 class="fw-bold mb-0 text-success">{{ metrics.total_active_registrations }}+</h3>
+                <span class="small text-muted fw-semibold">Confirmed Attendees</span>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card stat-card-modern stat-warning text-center p-3 h-100">
+                <h3 class="fw-bold mb-0 text-warning">{{ metrics.upcoming_events_count }}</h3>
+                <span class="small text-muted fw-semibold">Upcoming Sessions</span>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card stat-card-modern stat-danger text-center p-3 h-100">
+                <h3 class="fw-bold mb-0 text-danger">100%</h3>
+                <span class="small text-muted fw-semibold">Duplicate-Proof Engine</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Upcoming Events Section -->
+<section class="container mb-5 py-3">
+    <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
+        <div>
+            <span class="badge bg-primary bg-opacity-10 text-primary text-uppercase fw-bold px-3 py-1 rounded-pill small mb-2 d-inline-block">
+                Top Picks
+            </span>
+            <h2 class="fw-bold mb-1 tracking-tight">Featured Upcoming Events</h2>
+            <p class="text-muted mb-0">Discover high-impact conferences, tech workshops, and leadership seminars</p>
+        </div>
+        <a href="{{ url_for('events.index') }}" class="btn btn-outline-primary">
+            View All Events ({{ metrics.total_events }}) <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+
+    <div class="row g-4">
+        {% for event in upcoming_events %}
+        <div class="col-12 col-md-6 col-lg-4 animate-fade-in-up">
+            <div class="card card-hoverable h-100 d-flex flex-column border-0 shadow-sm">
+                <div class="card-body p-4 d-flex flex-column">
+                    <!-- Top Category & Code -->
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        {% set cat_name = event.category.name|lower %}
+                        <span class="badge-category 
+                            {% if 'conf' in cat_name %}badge-cat-conference
+                            {% elif 'work' in cat_name %}badge-cat-workshop
+                            {% elif 'sem' in cat_name %}badge-cat-seminar
+                            {% elif 'web' in cat_name %}badge-cat-webinar
+                            {% else %}badge-cat-meetup{% endif %}">
+                            {{ event.category.name }}
+                        </span>
+                        <span class="badge-code">{{ event.event_code }}</span>
+                    </div>
+
+                    <!-- Title -->
+                    <h5 class="fw-bold mb-2">
+                        <a href="{{ url_for('events.detail', id=event.id) }}" class="text-decoration-none text-dark hover-primary">
+                            {{ event.name }}
+                        </a>
+                    </h5>
+
+                    <!-- Description -->
+                    <p class="text-muted small mb-3 flex-grow-1">
+                        {{ event.description|truncate(120) if event.description else 'Join industry leaders and practitioners.' }}
+                    </p>
+
+                    <!-- Venue & Schedule Chips -->
+                    <div class="p-3 bg-light rounded-3 mb-3 border border-light">
+                        <div class="small text-secondary mb-2 d-flex align-items-start gap-2">
+                            <i class="bi bi-geo-alt-fill text-danger mt-1"></i>
+                            <span class="text-truncate">{{ event.venue }}</span>
+                        </div>
+                        <div class="small text-secondary d-flex align-items-center gap-2">
+                            <i class="bi bi-calendar3 text-primary"></i>
+                            <span>{{ event.event_date.strftime('%a, %b %d, %Y at %H:%M') }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Capacity Status -->
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small fw-semibold mb-1">
+                            <span class="text-muted">Seats: {{ event.active_registrations_count }} / {{ event.max_capacity }}</span>
+                            <span>
+                                {% if event.is_full %}
+                                    <span class="badge-status badge-full"><i class="bi bi-lock-fill"></i> Sold Out</span>
+                                {% else %}
+                                    <span class="badge-status badge-active"><span class="badge-active-dot"></span> {{ event.available_slots }} slots available</span>
+                                {% endif %}
+                            </span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar {% if event.is_full %}progress-bar-danger{% elif event.occupancy_percentage >= 80 %}progress-bar-warning{% else %}progress-bar-success{% endif %}"
+                                 role="progressbar"
+                                 style="width: {{ event.occupancy_percentage }}%">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Footer -->
+                    <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
+                        <a href="{{ url_for('events.detail', id=event.id) }}" class="btn btn-sm btn-outline-secondary">
+                            <i class="bi bi-eye"></i> Details
+                        </a>
+                        {% if not event.is_full %}
+                        <a href="{{ url_for('registrations.create', event_id=event.id) }}" class="btn btn-sm btn-success">
+                            <i class="bi bi-person-plus-fill"></i> Register Now
+                        </a>
+                        {% else %}
+                        <button class="btn btn-sm btn-secondary disabled" disabled>
+                            <i class="bi bi-lock"></i> Full
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Why EventFlow - Platform Pillars -->
+<section class="container py-5 mb-5">
+    <div class="text-center mb-5">
+        <span class="badge bg-primary bg-opacity-10 text-primary text-uppercase fw-bold px-3 py-1 rounded-pill small mb-2 d-inline-block">
+            Architected for Reliability
+        </span>
+        <h2 class="display-6 fw-bold tracking-tight mb-2">Why Organizers Trust EventFlow</h2>
+        <p class="text-muted lead fs-6 mx-auto" style="max-width: 600px;">
+            Eliminating spreadsheets, manual paperwork, and double-bookings with rigorous business logic.
+        </p>
+    </div>
+
+    <div class="row g-4">
+        <!-- Pillar 1 -->
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card h-100 p-4 border-0 shadow-sm text-center">
+                <div class="stat-icon-wrapper stat-icon-primary mx-auto mb-3">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Zero Overbooking</h5>
+                <p class="text-muted small mb-0">
+                    Maximum capacity is enforced at the database and application levels. Registration automatically shuts when full.
+                </p>
+            </div>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card h-100 p-4 border-0 shadow-sm text-center">
+                <div class="stat-icon-wrapper stat-icon-success mx-auto mb-3">
+                    <i class="bi bi-person-x"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Duplicate Prevention</h5>
+                <p class="text-muted small mb-0">
+                    Attendees cannot register twice for the same event with the same email, keeping attendance counts pure and accurate.
+                </p>
+            </div>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card h-100 p-4 border-0 shadow-sm text-center">
+                <div class="stat-icon-wrapper stat-icon-warning mx-auto mb-3">
+                    <i class="bi bi-arrow-repeat"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Slot Replenishment</h5>
+                <p class="text-muted small mb-0">
+                    Attendee cancellations immediately release reserved seats, ensuring full event attendance without manual re-calculation.
+                </p>
+            </div>
+        </div>
+
+        <!-- Pillar 4 -->
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card h-100 p-4 border-0 shadow-sm text-center">
+                <div class="stat-icon-wrapper stat-icon-danger mx-auto mb-3">
+                    <i class="bi bi-archive-fill"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Historical Preservation</h5>
+                <p class="text-muted small mb-0">
+                    Deleting an event safely archives it, permanently preserving historical attendee registration records for auditing.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Footer Card -->
+<section class="container mb-5">
+    <div class="p-5 rounded-4 text-center position-relative overflow-hidden text-white shadow-xl" 
+         style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4f46e5 100%);">
+        <h2 class="display-6 fw-extrabold mb-3">Ready to Organize Your Next Event?</h2>
+        <p class="text-white-50 lead fs-6 mx-auto mb-4" style="max-width: 620px;">
+            Join event managers, corporate leaders, and community builders organizing conferences, workshops, and meetups with EventFlow.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{{ url_for('auth.register') }}" class="btn btn-success btn-lg shadow-sm">
+                <i class="bi bi-rocket-takeoff-fill"></i> Get Started Free
+            </a>
+            <a href="{{ url_for('events.index') }}" class="btn btn-outline-light btn-lg">
+                <i class="bi bi-search"></i> Browse All Events
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -7,10 +7,18 @@ dashboard_bp = Blueprint('dashboard', __name__)
 
 @dashboard_bp.route('/')
 def home():
-    """Root URL redirects to dashboard if authenticated, else to login."""
-    if current_user.is_authenticated:
-        return redirect(url_for('dashboard.index'))
-    return redirect(url_for('auth.login'))
+    """
+    Public-facing Homepage showcasing featured events, live stats,
+    and platform capabilities.
+    """
+    upcoming_events = EventService.search_and_filter_events(date_filter='upcoming')[:6]
+    metrics = EventService.get_dashboard_metrics()
+    return render_template(
+        'home.html',
+        upcoming_events=upcoming_events,
+        metrics=metrics,
+        title='Empowering Africa’s Leading Events'
+    )
 
 
 @dashboard_bp.route('/dashboard')
@@ -26,4 +34,4 @@ def index():
     - Registrations per event
     """
     metrics = EventService.get_dashboard_metrics()
-    return render_template('dashboard/index.html', metrics=metrics, title='Dashboard')
+    return render_template('dashboard/index.html', metrics=metrics, title='Executive Dashboard')

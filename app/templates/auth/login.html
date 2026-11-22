@@ -1,71 +1,154 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="row justify-content-center align-items-center py-4 py-md-5">
-    <div class="col-12 col-md-8 col-lg-5 col-xl-4">
-        <div class="card shadow-lg border-0 animate-scale-in">
-            <div class="card-body p-4 p-md-5">
-                <div class="text-center mb-4">
-                    <div class="brand-icon-wrapper mx-auto mb-3" style="width: 50px; height: 50px; font-size: 1.5rem;">
-                        <i class="bi bi-shield-lock-fill"></i>
+<div class="row justify-content-center align-items-stretch g-0 my-4 my-lg-5 shadow-2xl rounded-4 overflow-hidden border border-light mx-auto" style="max-width: 1000px; background: #ffffff;">
+    <!-- Left Showcase Column -->
+    <div class="col-12 col-lg-5 p-5 d-none d-lg-flex flex-column justify-content-between text-white position-relative"
+         style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);">
+        <!-- Ambient glow circle -->
+        <div style="position: absolute; top: -50px; right: -50px; width: 220px; height: 220px; background: radial-gradient(circle, rgba(139, 92, 246, 0.4) 0%, transparent 70%); pointer-events: none;"></div>
+
+        <div>
+            <!-- Brand Badge -->
+            <div class="d-flex align-items-center gap-2 mb-4">
+                <div class="brand-icon-wrapper" style="width: 44px; height: 44px; font-size: 1.3rem;">
+                    <i class="bi bi-calendar-check-fill"></i>
+                </div>
+                <span class="fs-4 fw-extrabold tracking-tight">Event<span class="brand-gradient-text">Flow</span></span>
+            </div>
+
+            <h3 class="fw-extrabold tracking-tight mb-3">Enterprise Event Operations</h3>
+            <p class="text-white-50 small mb-4" style="line-height: 1.7;">
+                The centralized management system preventing overbookings, eliminating duplicate attendees, and managing capacity across Nigerian conferences.
+            </p>
+
+            <!-- Feature Pills -->
+            <div class="d-flex flex-column gap-3 mb-4">
+                <div class="d-flex align-items-center gap-3 p-2 rounded-3 bg-white bg-opacity-10">
+                    <div class="p-2 bg-primary rounded-2 text-white">
+                        <i class="bi bi-shield-check"></i>
                     </div>
-                    <h3 class="fw-bold tracking-tight mb-1">Welcome Back</h3>
-                    <p class="text-muted small">Sign in to your EventFlow administration account</p>
+                    <div>
+                        <strong class="d-block small text-white">Capacity Lock Engine</strong>
+                        <span class="text-white-50" style="font-size: 0.78rem;">Automatic registration closure when full</span>
+                    </div>
                 </div>
 
-                <form method="POST" action="{{ url_for('auth.login', next=request.args.get('next')) }}" novalidate>
-                    {{ form.hidden_tag() }}
-
-                    <div class="mb-3">
-                        <label for="{{ form.email.id }}" class="form-label">{{ form.email.label.text }}</label>
-                        <div class="input-group">
-                            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                            {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), placeholder="admin@eventflow.com") }}
-                            {% if form.email.errors %}
-                                <div class="invalid-feedback">
-                                    {% for error in form.email.errors %}{{ error }}{% endfor %}
-                                </div>
-                            {% endif %}
-                        </div>
+                <div class="d-flex align-items-center gap-3 p-2 rounded-3 bg-white bg-opacity-10">
+                    <div class="p-2 bg-success rounded-2 text-white">
+                        <i class="bi bi-person-check-fill"></i>
                     </div>
-
-                    <div class="mb-3">
-                        <label for="{{ form.password.id }}" class="form-label">{{ form.password.label.text }}</label>
-                        <div class="input-group">
-                            <span class="input-group-text"><i class="bi bi-key"></i></span>
-                            {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), placeholder="Enter your password") }}
-                            <button class="btn btn-outline-secondary toggle-password-visibility" type="button" data-target="{{ form.password.id }}">
-                                <i class="bi bi-eye"></i>
-                            </button>
-                            {% if form.password.errors %}
-                                <div class="invalid-feedback">
-                                    {% for error in form.password.errors %}{{ error }}{% endfor %}
-                                </div>
-                            {% endif %}
-                        </div>
+                    <div>
+                        <strong class="d-block small text-white">100% Duplicate Prevention</strong>
+                        <span class="text-white-50" style="font-size: 0.78rem;">Strict unique attendee email checks</span>
                     </div>
+                </div>
 
-                    <div class="d-flex justify-content-between align-items-center mb-4">
-                        <div class="form-check">
-                            {{ form.remember(class="form-check-input") }}
-                            <label class="form-check-label text-muted small" for="{{ form.remember.id }}">
-                                {{ form.remember.label.text }}
-                            </label>
-                        </div>
+                <div class="d-flex align-items-center gap-3 p-2 rounded-3 bg-white bg-opacity-10">
+                    <div class="p-2 bg-warning rounded-2 text-white">
+                        <i class="bi bi-arrow-repeat"></i>
                     </div>
-
-                    <div class="d-grid mb-3">
-                        <button type="submit" class="btn btn-primary btn-lg shadow-sm">
-                            <i class="bi bi-box-arrow-in-right"></i> Sign In to Dashboard
-                        </button>
+                    <div>
+                        <strong class="d-block small text-white">Real-Time Slot Recovery</strong>
+                        <span class="text-white-50" style="font-size: 0.78rem;">Cancellations replenish attendee slots</span>
                     </div>
-                </form>
-
-                <div class="text-center mt-4 pt-3 border-top">
-                    <p class="text-muted small mb-0">Don't have an account? <a href="{{ url_for('auth.register') }}" class="text-primary fw-bold text-decoration-none hover-primary">Register Here</a></p>
                 </div>
             </div>
         </div>
+
+        <div class="pt-4 border-top border-white border-opacity-10 d-flex justify-content-between align-items-center">
+            <span class="badge bg-success bg-opacity-25 text-success-emphasis border border-success border-opacity-25 rounded-pill px-3 py-1 small">
+                <i class="bi bi-circle-fill text-success me-1" style="font-size: 0.5rem;"></i> System Live & Operational
+            </span>
+            <small class="text-white-50">v2.0 • Flask & SQLite</small>
+        </div>
+    </div>
+
+    <!-- Right Sign In Form Column -->
+    <div class="col-12 col-lg-7 p-4 p-md-5 d-flex flex-column justify-content-center bg-white">
+        <div class="mb-4">
+            <h3 class="fw-extrabold tracking-tight mb-1 text-dark">Sign In to EventFlow</h3>
+            <p class="text-muted small mb-0">Enter your credentials to access the management dashboard</p>
+        </div>
+
+        <!-- Quick Admin Fill Card for instant convenience -->
+        <div class="p-3 mb-4 rounded-3 bg-light border border-light d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <small class="text-muted d-block fw-semibold">Default Administrator:</small>
+                <code class="text-dark small">admin@eventflow.com</code> / <code class="text-dark small">admin123</code>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-primary" id="btnFillAdminDemo" title="Click to fill form">
+                <i class="bi bi-lightning-charge-fill"></i> Auto-Fill Admin
+            </button>
+        </div>
+
+        <form method="POST" action="{{ url_for('auth.login', next=request.args.get('next')) }}" novalidate>
+            {{ form.hidden_tag() }}
+
+            <!-- Email Address -->
+            <div class="mb-3">
+                <label for="{{ form.email.id }}" class="form-label">{{ form.email.label.text }}</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-envelope text-muted"></i></span>
+                    {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), placeholder="admin@eventflow.com", id="inputLoginEmail") }}
+                    {% if form.email.errors %}
+                        <div class="invalid-feedback">
+                            {% for error in form.email.errors %}{{ error }}{% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+                <label for="{{ form.password.id }}" class="form-label">{{ form.password.label.text }}</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-key text-muted"></i></span>
+                    {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), placeholder="Enter password", id="inputLoginPassword") }}
+                    <button class="btn btn-outline-secondary toggle-password-visibility" type="button" data-target="inputLoginPassword" title="Show/Hide Password">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                    {% if form.password.errors %}
+                        <div class="invalid-feedback">
+                            {% for error in form.password.errors %}{{ error }}{% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Remember Me -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check">
+                    {{ form.remember(class="form-check-input") }}
+                    <label class="form-check-label text-muted small" for="{{ form.remember.id }}">
+                        {{ form.remember.label.text }}
+                    </label>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                    <i class="bi bi-box-arrow-in-right"></i> Sign In to Dashboard
+                </button>
+            </div>
+        </form>
+
+        <div class="text-center mt-3 pt-3 border-top">
+            <p class="text-muted small mb-0">Don't have an account? <a href="{{ url_for('auth.register') }}" class="text-primary fw-bold text-decoration-none">Register Organizer Account</a></p>
+        </div>
     </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Auto-fill Admin Demo Credentials
+document.getElementById('btnFillAdminDemo')?.addEventListener('click', () => {
+    const emailField = document.getElementById('inputLoginEmail');
+    const passField = document.getElementById('inputLoginPassword');
+    if (emailField) emailField.value = 'admin@eventflow.com';
+    if (passField) passField.value = 'admin123';
+});
+</script>
 {% endblock %}
