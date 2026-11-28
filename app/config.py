@@ -28,7 +28,7 @@ class ProductionConfig(Config):
     """Production configuration."""
     DEBUG = False
     SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or \
-        f"sqlite:///{os.path.join(basedir, 'events_prod.db')}"
+        f"sqlite:///{os.path.join(basedir, 'events.db')}"
 
 
 config_by_name = {

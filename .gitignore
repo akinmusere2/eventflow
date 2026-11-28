@@ -13,7 +13,6 @@ venv.bak/
 # Flask / SQLite
 instance/
 *.sqlite3
-*.db
 .webassets-cache
 
 # Testing
