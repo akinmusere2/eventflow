@@ -20,11 +20,14 @@ if __name__ == '__main__':
             if not Category.query.filter_by(name=name).first():
                 db.session.add(Category(name=name, description=desc))
 
-        # Ensure default admin account exists
-        if not User.query.filter_by(email='admin@eventflow.com').first():
-            admin = User(username='admin', email='admin@eventflow.com')
+        # Ensure default superadmin account exists
+        admin = User.query.filter_by(email='admin@eventflow.com').first()
+        if not admin:
+            admin = User(username='admin', email='admin@eventflow.com', role=User.ROLE_SUPERADMIN)
             admin.set_password('admin123')
             db.session.add(admin)
+        else:
+            admin.role = User.ROLE_SUPERADMIN
 
         db.session.commit()
 

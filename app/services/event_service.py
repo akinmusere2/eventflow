@@ -191,7 +191,7 @@ class EventService:
         return events
 
     @staticmethod
-    def get_dashboard_metrics():
+    def get_dashboard_metrics(user=None):
         """
         Compile dashboard metrics (Module 4):
         - Total number of events
@@ -200,19 +200,40 @@ class EventService:
         - Number of events that have reached maximum capacity
         - Recent registration activities
         - Number of registrations per event
+
+        If user is provided and NOT a superadmin, filters metrics to only include events
+        created by that user.
         """
         now = utc_now()
-        active_events = Event.query.filter_by(is_deleted=False).all()
+        event_query = Event.query.filter_by(is_deleted=False)
+        
+        # Scoped to creator's events if not superadmin
+        if user and not getattr(user, 'is_superadmin', False):
+            event_query = event_query.filter_by(created_by_id=user.id)
+            
+        active_events = event_query.all()
+        active_event_ids = [e.id for e in active_events]
 
         total_events = len(active_events)
-        total_active_registrations = Registration.query.filter_by(status=Registration.STATUS_ACTIVE).count()
+        
+        if active_event_ids:
+            total_active_registrations = Registration.query.filter(
+                Registration.event_id.in_(active_event_ids),
+                Registration.status == Registration.STATUS_ACTIVE
+            ).count()
+
+            # Recent registration activities (latest 10) for scoped events
+            recent_registrations = Registration.query.filter(
+                Registration.event_id.in_(active_event_ids)
+            ).order_by(
+                Registration.registration_date.desc()
+            ).limit(10).all()
+        else:
+            total_active_registrations = 0
+            recent_registrations = []
+
         upcoming_events_count = sum(1 for e in active_events if e.event_date >= now)
         full_events_count = sum(1 for e in active_events if e.is_full)
-
-        # Recent registration activities (latest 10)
-        recent_registrations = Registration.query.order_by(
-            Registration.registration_date.desc()
-        ).limit(10).all()
 
         # Registration breakdown per active event
         registrations_per_event = []

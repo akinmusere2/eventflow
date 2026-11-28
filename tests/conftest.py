@@ -36,12 +36,32 @@ def client(app):
 
 @pytest.fixture
 def sample_user(app):
-    """Create a default test user."""
-    user = User(username='testadmin', email='admin@example.com')
+    """Create a default test creator user."""
+    user = User(username='testadmin', email='admin@example.com', role=User.ROLE_CREATOR)
     user.set_password('securepassword123')
     db.session.add(user)
     db.session.commit()
     return user
+
+
+@pytest.fixture
+def superadmin_user(app):
+    """Create a superadmin user."""
+    admin = User(username='superadmin', email='superadmin@example.com', role=User.ROLE_SUPERADMIN)
+    admin.set_password('superpassword123')
+    db.session.add(admin)
+    db.session.commit()
+    return admin
+
+
+@pytest.fixture
+def superadmin_client(client, superadmin_user):
+    """A test client logged in with superadmin_user."""
+    client.post('/auth/login', data={
+        'email': 'superadmin@example.com',
+        'password': 'superpassword123'
+    }, follow_redirects=True)
+    return client
 
 
 @pytest.fixture

@@ -92,12 +92,20 @@ def detail(id):
 @events_bp.route('/<int:id>/edit', methods=['GET', 'POST'])
 @login_required
 def edit(id):
-    """Edit event information with capacity constraint validation (Edge Case 7)."""
+    """
+    Edit event information with capacity constraint validation (Edge Case 7).
+    Access rule: Superadmin can manage all events. Regular creators can only edit their own created events.
+    """
     try:
         event = EventService.get_event_by_id(id, include_deleted=False)
     except EventNotFoundError:
         flash(f"Event #{id} was not found or is archived.", 'warning')
         return redirect(url_for('events.index'))
+
+    # Permission check: Creator owns event or User is Superadmin
+    if not current_user.is_superadmin and event.created_by_id != current_user.id:
+        flash("Permission denied. You can only edit events that you created.", "danger")
+        return redirect(url_for('events.detail', id=event.id))
 
     form = EventForm(original_event=event, obj=event)
     categories = Category.query.order_by(Category.name.asc()).all()
@@ -132,12 +140,18 @@ def edit(id):
 def delete(id):
     """
     Delete or archive an event while preserving historical registrations (Edge Case 10).
+    Access rule: Superadmin can delete any event. Regular creators can only delete their own created events.
     """
     try:
         event = EventService.get_event_by_id(id, include_deleted=False)
     except EventNotFoundError:
         flash(f"Event #{id} was not found or is already archived.", 'warning')
         return redirect(url_for('events.index'))
+
+    # Permission check: Creator owns event or User is Superadmin
+    if not current_user.is_superadmin and event.created_by_id != current_user.id:
+        flash("Permission denied. You can only delete events that you created.", "danger")
+        return redirect(url_for('events.detail', id=event.id))
 
     total_regs = event.total_registrations_count
     EventService.delete_event(event)

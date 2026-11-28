@@ -36,9 +36,12 @@ def seed_database():
         # 2. Ensure Admin User exists
         admin = User.query.filter_by(email='admin@eventflow.com').first()
         if not admin:
-            admin = User(username='admin', email='admin@eventflow.com')
+            admin = User(username='admin', email='admin@eventflow.com', role=User.ROLE_SUPERADMIN)
             admin.set_password('admin123')
             db.session.add(admin)
+            db.session.commit()
+        else:
+            admin.role = User.ROLE_SUPERADMIN
             db.session.commit()
 
         categories = {c.name: c for c in Category.query.all()}

@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Superadmin Header Banner -->
+<div class="card border-0 shadow-sm mb-4 overflow-hidden" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #4338ca 100%); border-radius: 20px;">
+    <div class="card-body p-4 p-md-5 text-white position-relative">
+        <div class="row align-items-center g-3">
+            <div class="col-12 col-lg-8">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-white bg-opacity-15 border border-white border-opacity-20 text-white small fw-bold mb-3">
+                    <span class="fs-6">🛡️</span> Superadmin Control Panel
+                </div>
+                <h1 class="display-6 fw-extrabold tracking-tight mb-2">
+                    Manage Event Creators & System Events
+                </h1>
+                <p class="text-white-50 mb-0 lead fs-6" style="max-width: 650px;">
+                    Global oversight of all registered event creators, access roles, and platform-wide events across Nigeria.
+                </p>
+            </div>
+            <div class="col-12 col-lg-4 text-lg-end">
+                <a href="{{ url_for('dashboard.index') }}" class="btn btn-outline-light btn-lg">
+                    <i class="bi bi-speedometer2"></i> Return to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Statistics Summary -->
+<div class="row g-3 mb-4">
+    <div class="col-12 col-sm-4">
+        <div class="stat-card-modern h-100">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted text-uppercase fw-bold small">Registered Creators</span>
+                    <h2 class="display-6 fw-bold mt-1 mb-0 text-dark">{{ creators|length }}</h2>
+                </div>
+                <div class="stat-icon-wrapper stat-icon-primary shadow-sm">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-4">
+        <div class="stat-card-modern stat-success h-100">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted text-uppercase fw-bold small">Platform Events</span>
+                    <h2 class="display-6 fw-bold mt-1 mb-0 text-success">{{ all_events|length }}</h2>
+                </div>
+                <div class="stat-icon-wrapper stat-icon-success shadow-sm">
+                    <i class="bi bi-calendar-check-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-4">
+        <div class="stat-card-modern stat-warning h-100">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted text-uppercase fw-bold small">Superadmins</span>
+                    <h2 class="display-6 fw-bold mt-1 mb-0 text-warning">{{ creators|selectattr('is_superadmin')|list|length }}</h2>
+                </div>
+                <div class="stat-icon-wrapper stat-icon-warning shadow-sm">
+                    <i class="bi bi-shield-lock-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Creators Directory Table -->
+<div class="card shadow-sm border-0 mb-5">
+    <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+            <h5 class="fw-bold mb-0 text-dark"><i class="bi bi-person-badge text-primary me-2"></i>Registered Event Creators</h5>
+            <small class="text-muted">Manage creator permissions, roles, and review their created event totals</small>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Creator / Username</th>
+                        <th>Email Address</th>
+                        <th>Role</th>
+                        <th>Created Events</th>
+                        <th>Joined Date</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for creator in creators %}
+                    <tr>
+                        <td class="ps-4 fw-bold text-dark">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="user-avatar-circle" style="width: 32px; height: 32px; font-size: 0.85rem;">
+                                    {{ creator.username[:1].upper() }}
+                                </div>
+                                <span>{{ creator.username }}</span>
+                                {% if creator.id == current_user.id %}
+                                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle small">You</span>
+                                {% endif %}
+                            </div>
+                        </td>
+                        <td>{{ creator.email }}</td>
+                        <td>
+                            {% if creator.is_superadmin %}
+                                <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1 rounded-pill">
+                                    <i class="bi bi-shield-fill-check me-1"></i> Superadmin
+                                </span>
+                            {% else %}
+                                <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 rounded-pill">
+                                    <i class="bi bi-pencil-fill me-1"></i> Event Creator
+                                </span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <strong class="text-primary">{{ creator.events.filter_by(is_deleted=False).count() }}</strong>
+                            <small class="text-muted">active</small>
+                        </td>
+                        <td class="small text-muted">{{ creator.created_at.strftime('%b %d, %Y') }}</td>
+                        <td class="text-end pe-4">
+                            {% if creator.id != current_user.id %}
+                            <form method="POST" action="{{ url_for('dashboard.toggle_creator_role', user_id=creator.id) }}" class="d-inline"
+                                  onsubmit="return confirm('Change role for {{ creator.username }} to {{ 'Creator' if creator.is_superadmin else 'Superadmin' }}?');">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                <button type="submit" class="btn btn-sm {{ 'btn-outline-warning' if creator.is_superadmin else 'btn-outline-primary' }}">
+                                    <i class="bi bi-arrow-repeat"></i> {{ 'Demote to Creator' if creator.is_superadmin else 'Promote to Superadmin' }}
+                                </button>
+                            </form>
+                            {% else %}
+                            <span class="text-muted small fst-italic">Active Session</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- All Created Events Management Table -->
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+            <h5 class="fw-bold mb-0 text-dark"><i class="bi bi-calendar4-week text-success me-2"></i>All Created Events in Platform</h5>
+            <small class="text-muted">Superadmin has full authority to edit, manage, or delete any event</small>
+        </div>
+        <a href="{{ url_for('events.create') }}" class="btn btn-sm btn-primary">
+            <i class="bi bi-plus-lg"></i> Create New Event
+        </a>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Event Details</th>
+                        <th>Creator</th>
+                        <th>Date & Venue</th>
+                        <th>Occupancy</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Superadmin Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ev in all_events %}
+                    <tr>
+                        <td class="ps-4">
+                            <span class="badge-code">{{ ev.event_code }}</span>
+                            <div class="fw-bold text-dark mt-1">
+                                <a href="{{ url_for('events.detail', id=ev.id) }}" class="text-decoration-none text-dark hover-primary">
+                                    {{ ev.name }}
+                                </a>
+                            </div>
+                        </td>
+                        <td>
+                            {% if ev.creator %}
+                                <span class="badge bg-light text-dark border"><i class="bi bi-person me-1"></i>{{ ev.creator.username }}</span>
+                            {% else %}
+                                <span class="badge bg-secondary-subtle text-secondary">System Initial</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="small fw-semibold text-dark">{{ ev.event_date.strftime('%b %d, %Y') }}</div>
+                            <small class="text-muted text-truncate d-block" style="max-width: 180px;">{{ ev.venue }}</small>
+                        </td>
+                        <td>
+                            <span class="small fw-bold">{{ ev.active_registrations_count }} / {{ ev.max_capacity }}</span>
+                            <div class="progress mt-1" style="height: 6px; width: 100px;">
+                                <div class="progress-bar {% if ev.is_full %}progress-bar-danger{% else %}progress-bar-success{% endif %}"
+                                     style="width: {{ ev.occupancy_percentage }}%"></div>
+                            </div>
+                        </td>
+                        <td>
+                            {% if ev.is_deleted %}
+                                <span class="badge bg-danger-subtle text-danger">Archived</span>
+                            {% elif ev.is_full %}
+                                <span class="badge bg-warning-subtle text-warning">Sold Out</span>
+                            {% else %}
+                                <span class="badge bg-success-subtle text-success">Active</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end pe-4">
+                            <a href="{{ url_for('events.detail', id=ev.id) }}" class="btn btn-sm btn-outline-secondary me-1" title="View details">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            {% if not ev.is_deleted %}
+                            <a href="{{ url_for('events.edit', id=ev.id) }}" class="btn btn-sm btn-outline-primary me-1" title="Edit as Superadmin">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <form method="POST" action="{{ url_for('events.delete', id=ev.id) }}" class="d-inline"
+                                  onsubmit="return confirm('Superadmin confirmation: Delete or archive event {{ ev.name }}?');">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete as Superadmin">
+                                    <i class="bi bi-trash3-fill"></i>
+                                </button>
+                            </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
