@@ -196,8 +196,14 @@
         </div>
     </footer>
 
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Interactive JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}?v=20261128"></script>
+    {% block scripts %}{% endblock %}
+
     <!-- Global Event Share Modal -->
-    <div class="modal fade" id="eventShareModal" tabindex="-1" aria-labelledby="eventShareModalLabel" aria-hidden="true">
+    <div class="modal fade" id="eventShareModal" tabindex="-1" aria-labelledby="eventShareModalLabel" aria-hidden="true" style="z-index: 1060;">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 shadow-2xl rounded-4 overflow-hidden">
                 <div class="modal-header border-0 pb-0 pt-4 px-4">
@@ -270,11 +276,5 @@
             </div>
         </div>
     </div>
-
-    <!-- Bootstrap 5 Bundle JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Custom Interactive JS -->
-    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
-    {% block scripts %}{% endblock %}
 </body>
 </html>

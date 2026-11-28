@@ -100,10 +100,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 7. Universal Event Share Modal & Social Integration
-    const shareModalEl = document.getElementById('eventShareModal');
-    let shareModalInstance = null;
-    if (shareModalEl && typeof bootstrap !== 'undefined') {
-        shareModalInstance = new bootstrap.Modal(shareModalEl);
+    function getShareModal() {
+        const el = document.getElementById('eventShareModal');
+        if (!el) return null;
+        if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+            return bootstrap.Modal.getOrCreateInstance(el);
+        }
+        return null;
     }
 
     const shareInput = document.getElementById('shareModalLinkInput');
@@ -124,6 +127,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!trigger) return;
 
         e.preventDefault();
+        e.stopPropagation();
+
         const eventTitle = trigger.getAttribute('data-event-title') || 'Nigerian Event on EventFlow';
         const eventUrl = trigger.getAttribute('data-event-url') || window.location.href;
         const fullUrl = eventUrl.startsWith('http') ? eventUrl : `${window.location.origin}${eventUrl}`;
@@ -149,17 +154,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (shareFacebook) shareFacebook.href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
         if (shareTelegram) shareTelegram.href = `https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`;
 
-        // Native Web Share API if on mobile device supporting direct sharing
-        if (navigator.share && window.innerWidth < 768 && trigger.hasAttribute('data-native-share')) {
-            navigator.share({
-                title: eventTitle,
-                text: shareMsg,
-                url: fullUrl
-            }).catch(() => {
-                if (shareModalInstance) shareModalInstance.show();
-            });
+        const modal = getShareModal();
+        if (modal) {
+            modal.show();
         } else {
-            if (shareModalInstance) shareModalInstance.show();
+            // Fallback: prompt or direct copy if bootstrap modal isn't ready
+            copyShareLinkToClipboard();
+            alert(`Event link copied to clipboard:\n${fullUrl}`);
         }
     });
 
