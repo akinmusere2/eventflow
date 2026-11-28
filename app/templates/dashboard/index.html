@@ -12,7 +12,7 @@
                     {% if current_user.is_superadmin %}
                         <span class="fs-6">🛡️</span> Superadmin Global Operations
                     {% else %}
-                        <span class="fs-6">✨</span> Event Creator Workspace
+                        <span class="fs-6">⚡</span> Event Admin Workspace
                     {% endif %}
                 </div>
                 <h1 class="display-6 fw-extrabold tracking-tight mb-2">
@@ -22,7 +22,7 @@
                     {% if current_user.is_superadmin %}
                         Centralized command monitoring <strong class="text-white">{{ metrics.total_events }} active Nigerian events</strong> with <strong class="text-white">{{ metrics.total_active_registrations }} confirmed attendees</strong> across all event creators.
                     {% else %}
-                        Showing your personal workspace tracking <strong class="text-white">{{ metrics.total_events }} event(s) created by you</strong> with <strong class="text-white">{{ metrics.total_active_registrations }} attendee registration(s)</strong>.
+                        Admin control panel for your managed events — tracking <strong class="text-white">{{ metrics.total_events }} event(s) created by you</strong> with <strong class="text-white">{{ metrics.total_active_registrations }} attendee registration(s)</strong>.
                     {% endif %}
                 </p>
             </div>

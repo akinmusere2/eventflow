@@ -25,6 +25,11 @@ class User(UserMixin, db.Model):
         """Check if user has superadmin privileges."""
         return self.role == self.ROLE_SUPERADMIN
 
+    @property
+    def is_admin(self):
+        """All registered event creators operate with admin privileges over their domain."""
+        return True
+
     def set_password(self, password):
         """Hash and store the user's password."""
         self.password_hash = generate_password_hash(password)

@@ -105,6 +105,9 @@
                                 {{ current_user.username[:1] }}
                             </div>
                             <span>{{ current_user.username }}</span>
+                            <span class="badge {% if current_user.is_superadmin %}bg-warning text-dark{% else %}bg-primary{% endif %} rounded-pill ms-1" style="font-size: 0.65rem;">
+                                {% if current_user.is_superadmin %}Superadmin{% else %}Admin{% endif %}
+                            </span>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 py-2 animate-scale-in" style="min-width: 220px; border-radius: 14px;">
                             <li class="px-3 py-2 border-bottom">
