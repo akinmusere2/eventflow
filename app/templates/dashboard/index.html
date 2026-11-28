@@ -158,7 +158,7 @@
                             <tr>
                                 <td class="ps-4">
                                     <div class="fw-bold text-dark">
-                                        <a href="{{ url_for('events.detail', id=item.event.id) }}" class="text-decoration-none text-dark hover-primary">
+                                        <a href="{{ url_for('events.detail', identifier=item.event.url_slug) }}" class="text-decoration-none text-dark hover-primary">
                                             {{ item.event.name }}
                                         </a>
                                     </div>
@@ -205,10 +205,10 @@
                                 </td>
                                 <td class="text-end pe-4">
                                     <div class="btn-group btn-group-sm">
-                                        <button type="button" class="btn btn-outline-primary" data-share-event data-event-title="{{ item.event.name }}" data-event-url="{{ url_for('events.detail', id=item.event.id, _external=True) }}" title="Share event link">
+                                        <button type="button" class="btn btn-outline-primary" data-share-event data-event-title="{{ item.event.name }}" data-event-url="{{ url_for('events.detail', identifier=item.event.url_slug, _external=True) }}" title="Share event link">
                                             <i class="bi bi-share-fill"></i>
                                         </button>
-                                        <a href="{{ url_for('events.detail', id=item.event.id) }}" class="btn btn-outline-secondary" title="View event details">
+                                        <a href="{{ url_for('events.detail', identifier=item.event.url_slug) }}" class="btn btn-outline-secondary" title="View event details">
                                             <i class="bi bi-eye"></i>
                                         </a>
                                         {% if not item.is_full %}

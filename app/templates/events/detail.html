@@ -33,7 +33,7 @@
                 <a href="{{ url_for('events.index') }}" class="btn btn-outline-secondary">
                     <i class="bi bi-arrow-left"></i> Back to Events
                 </a>
-                <button type="button" class="btn btn-primary shadow-sm" data-share-event data-event-title="{{ event.name }}" data-event-url="{{ url_for('events.detail', id=event.id, _external=True) }}">
+                <button type="button" class="btn btn-primary shadow-sm" data-share-event data-event-title="{{ event.name }}" data-event-url="{{ url_for('events.detail', identifier=event.url_slug, _external=True) }}">
                     <i class="bi bi-share-fill me-1"></i> Share Event
                 </button>
                 {% if not event.is_deleted %}

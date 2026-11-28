@@ -1,4 +1,13 @@
+import re
 from app.models import db, utc_now
+
+
+def generate_slug(text):
+    """Generate a clean URL-friendly slug from an event name."""
+    text = (text or '').strip().lower()
+    text = re.sub(r'[^\w\s-]', '', text)
+    text = re.sub(r'[-\s]+', '-', text).strip('-')
+    return text or 'event'
 
 
 class Event(db.Model):
@@ -8,6 +17,7 @@ class Event(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     event_code = db.Column(db.String(30), unique=True, nullable=False, index=True)
     name = db.Column(db.String(150), nullable=False, index=True)
+    slug = db.Column(db.String(180), unique=True, nullable=True, index=True)
     description = db.Column(db.Text, nullable=True)
     category_id = db.Column(db.Integer, db.ForeignKey('categories.id'), nullable=False)
     venue = db.Column(db.String(150), nullable=False)
@@ -46,6 +56,13 @@ class Event(db.Model):
     def is_full(self):
         """Check if event has reached or exceeded maximum capacity."""
         return self.active_registrations_count >= self.max_capacity
+
+    @property
+    def url_slug(self):
+        """Return the event's slug, generating from name if missing, or falling back to ID."""
+        if self.slug:
+            return self.slug
+        return generate_slug(self.name) or str(self.id)
 
     @property
     def occupancy_percentage(self):

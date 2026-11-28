@@ -1,6 +1,7 @@
 from datetime import datetime, date, time
 from sqlalchemy import or_, and_, func
 from app.models import db, Event, Registration, Category, utc_now
+from app.models.event import generate_slug
 from app.services.exceptions import CapacityReductionError, BusinessRuleError, EventNotFoundError
 
 
@@ -8,15 +9,47 @@ class EventService:
     """Service handling business rules and database operations for Events."""
 
     @staticmethod
-    def get_event_by_id(event_id, include_deleted=False):
-        """Fetch an event by its primary key."""
-        query = Event.query.filter_by(id=event_id)
+    def generate_unique_slug(name, current_event_id=None):
+        """Generate a unique URL slug based on the event name."""
+        base_slug = generate_slug(name)
+        slug = base_slug
+        counter = 1
+        while True:
+            query = Event.query.filter_by(slug=slug)
+            if current_event_id:
+                query = query.filter(Event.id != current_event_id)
+            if not query.first():
+                return slug
+            slug = f"{base_slug}-{counter}"
+            counter += 1
+
+    @staticmethod
+    def get_event_by_identifier(identifier, include_deleted=False):
+        """Fetch an event by slug or numeric ID."""
+        identifier_str = str(identifier).strip()
+        event = None
+
+        # First attempt to look up by slug
+        query = Event.query.filter(Event.slug == identifier_str.lower())
         if not include_deleted:
             query = query.filter_by(is_deleted=False)
         event = query.first()
+
+        # Fallback to ID if numeric
+        if not event and identifier_str.isdigit():
+            query = Event.query.filter_by(id=int(identifier_str))
+            if not include_deleted:
+                query = query.filter_by(is_deleted=False)
+            event = query.first()
+
         if not event:
-            raise EventNotFoundError(f"Event with ID {event_id} was not found.")
+            raise EventNotFoundError(f"Event '{identifier}' was not found.")
         return event
+
+    @staticmethod
+    def get_event_by_id(event_id, include_deleted=False):
+        """Fetch an event by its primary key or slug."""
+        return EventService.get_event_by_identifier(event_id, include_deleted=include_deleted)
 
     @staticmethod
     def get_event_by_code(event_code, include_deleted=False):
@@ -59,9 +92,12 @@ class EventService:
         if not category:
             raise BusinessRuleError("Selected category is invalid.")
 
+        slug = EventService.generate_unique_slug(name)
+
         event = Event(
             event_code=event_code,
             name=name,
+            slug=slug,
             venue=venue,
             description=description,
             category_id=category_id,
@@ -111,6 +147,8 @@ class EventService:
             )
 
         event.name = new_name
+        if new_name != event.name or not event.slug:
+            event.slug = EventService.generate_unique_slug(new_name, current_event_id=event.id)
         event.event_code = new_code
         event.venue = new_venue
         event.max_capacity = new_capacity

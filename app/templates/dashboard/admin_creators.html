@@ -171,7 +171,7 @@
                         <td class="ps-4">
                             <span class="badge-code">{{ ev.event_code }}</span>
                             <div class="fw-bold text-dark mt-1">
-                                <a href="{{ url_for('events.detail', id=ev.id) }}" class="text-decoration-none text-dark hover-primary">
+                                <a href="{{ url_for('events.detail', identifier=ev.url_slug) }}" class="text-decoration-none text-dark hover-primary">
                                     {{ ev.name }}
                                 </a>
                             </div>

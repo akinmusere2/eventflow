@@ -61,21 +61,28 @@ def create():
                 user_id=current_user.id
             )
             flash(f"Event '{event.name}' ({event.event_code}) has been created successfully!", 'success')
-            return redirect(url_for('events.detail', id=event.id))
+            return redirect(url_for('events.detail', identifier=event.url_slug))
         except BusinessRuleError as e:
             flash(str(e), 'danger')
 
     return render_template('events/create.html', form=form, title='Create New Event')
 
 
+@events_bp.route('/<identifier>', methods=['GET'])
 @events_bp.route('/<int:id>', methods=['GET'])
-def detail(id):
-    """View event details, capacity status, and registered attendees."""
+def detail(identifier=None, id=None):
+    """View event details, capacity status, and registered attendees by slug or ID."""
+    target = identifier if identifier is not None else id
     try:
-        event = EventService.get_event_by_id(id, include_deleted=True)
+        event = EventService.get_event_by_identifier(target, include_deleted=True)
     except EventNotFoundError:
-        flash(f"Event #{id} was not found.", 'warning')
+        flash(f"Event '{target}' was not found.", 'warning')
         return redirect(url_for('events.index'))
+
+    # If accessed by numeric ID, optionally redirect to canonical SEO-friendly slug
+    if identifier is None or str(identifier).isdigit():
+        if event.slug and str(identifier) != event.slug:
+            return redirect(url_for('events.detail', identifier=event.slug), code=301)
 
     active_registrations = event.registrations.filter_by(status='ACTIVE').order_by(Registration.registration_date.desc()).all()
     cancelled_registrations = event.registrations.filter_by(status='CANCELLED').order_by(Registration.registration_date.desc()).all()
@@ -89,23 +96,25 @@ def detail(id):
     )
 
 
+@events_bp.route('/<identifier>/edit', methods=['GET', 'POST'])
 @events_bp.route('/<int:id>/edit', methods=['GET', 'POST'])
 @login_required
-def edit(id):
+def edit(identifier=None, id=None):
     """
     Edit event information with capacity constraint validation (Edge Case 7).
     Access rule: Superadmin can manage all events. Regular creators can only edit their own created events.
     """
+    target = identifier if identifier is not None else id
     try:
-        event = EventService.get_event_by_id(id, include_deleted=False)
+        event = EventService.get_event_by_identifier(target, include_deleted=False)
     except EventNotFoundError:
-        flash(f"Event #{id} was not found or is archived.", 'warning')
+        flash(f"Event '{target}' was not found or is archived.", 'warning')
         return redirect(url_for('events.index'))
 
     # Permission check: Creator owns event or User is Superadmin
     if not current_user.is_superadmin and event.created_by_id != current_user.id:
         flash("Permission denied. You can only edit events that you created.", "danger")
-        return redirect(url_for('events.detail', id=event.id))
+        return redirect(url_for('events.detail', identifier=event.url_slug))
 
     form = EventForm(original_event=event, obj=event)
     categories = Category.query.order_by(Category.name.asc()).all()
@@ -126,7 +135,7 @@ def edit(id):
                 }
             )
             flash(f"Event '{event.name}' has been updated successfully!", 'success')
-            return redirect(url_for('events.detail', id=event.id))
+            return redirect(url_for('events.detail', identifier=event.url_slug))
         except CapacityReductionError as e:
             flash(str(e), 'danger')
         except BusinessRuleError as e:
@@ -135,23 +144,25 @@ def edit(id):
     return render_template('events/edit.html', form=form, event=event, title=f"Edit Event: {event.name}")
 
 
+@events_bp.route('/<identifier>/delete', methods=['POST'])
 @events_bp.route('/<int:id>/delete', methods=['POST'])
 @login_required
-def delete(id):
+def delete(identifier=None, id=None):
     """
     Delete or archive an event while preserving historical registrations (Edge Case 10).
     Access rule: Superadmin can delete any event. Regular creators can only delete their own created events.
     """
+    target = identifier if identifier is not None else id
     try:
-        event = EventService.get_event_by_id(id, include_deleted=False)
+        event = EventService.get_event_by_identifier(target, include_deleted=False)
     except EventNotFoundError:
-        flash(f"Event #{id} was not found or is already archived.", 'warning')
+        flash(f"Event '{target}' was not found or is already archived.", 'warning')
         return redirect(url_for('events.index'))
 
     # Permission check: Creator owns event or User is Superadmin
     if not current_user.is_superadmin and event.created_by_id != current_user.id:
         flash("Permission denied. You can only delete events that you created.", "danger")
-        return redirect(url_for('events.detail', id=event.id))
+        return redirect(url_for('events.detail', identifier=event.url_slug))
 
     total_regs = event.total_registrations_count
     EventService.delete_event(event)

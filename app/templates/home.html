@@ -196,7 +196,7 @@
                         <span class="badge-code">{{ event.event_code }}</span>
                     </div>
                     <h5 class="fw-bold mb-2">
-                        <a href="{{ url_for('events.detail', id=event.id) }}" class="text-decoration-none text-dark hover-primary">
+                        <a href="{{ url_for('events.detail', identifier=event.url_slug) }}" class="text-decoration-none text-dark hover-primary">
                             {{ event.name }}
                         </a>
                     </h5>
@@ -235,10 +235,10 @@
                     <!-- Action -->
                     <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto gap-2">
                         <div class="d-flex gap-1">
-                            <a href="{{ url_for('events.detail', id=event.id) }}" class="btn btn-sm btn-outline-secondary">
+                            <a href="{{ url_for('events.detail', identifier=event.url_slug) }}" class="btn btn-sm btn-outline-secondary">
                                 <i class="bi bi-eye"></i> Details
                             </a>
-                            <button type="button" class="btn btn-sm btn-outline-primary" data-share-event data-event-title="{{ event.name }}" data-event-url="{{ url_for('events.detail', id=event.id, _external=True) }}" title="Share this event">
+                            <button type="button" class="btn btn-sm btn-outline-primary" data-share-event data-event-title="{{ event.name }}" data-event-url="{{ url_for('events.detail', identifier=event.url_slug, _external=True) }}" title="Share this event">
                                 <i class="bi bi-share-fill"></i>
                             </button>
                         </div>
