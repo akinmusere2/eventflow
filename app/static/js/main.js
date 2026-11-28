@@ -98,4 +98,101 @@ document.addEventListener('DOMContentLoaded', () => {
             updateThemeUI(activeTheme);
         });
     }
+
+    // 7. Universal Event Share Modal & Social Integration
+    const shareModalEl = document.getElementById('eventShareModal');
+    let shareModalInstance = null;
+    if (shareModalEl && typeof bootstrap !== 'undefined') {
+        shareModalInstance = new bootstrap.Modal(shareModalEl);
+    }
+
+    const shareInput = document.getElementById('shareModalLinkInput');
+    const copyBtn = document.getElementById('btnCopyShareLink');
+    const copyIcon = document.getElementById('copyIcon');
+    const copyBtnText = document.getElementById('copyBtnText');
+    const modalEventName = document.getElementById('shareModalEventName');
+    const shareWhatsApp = document.getElementById('shareWhatsAppBtn');
+    const shareTwitter = document.getElementById('shareTwitterBtn');
+    const shareLinkedIn = document.getElementById('shareLinkedInBtn');
+    const shareFacebook = document.getElementById('shareFacebookBtn');
+    const shareTelegram = document.getElementById('shareTelegramBtn');
+    const shareInstagram = document.getElementById('shareInstagramBtn');
+    const instagramTip = document.getElementById('instagramTip');
+
+    document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-share-event]');
+        if (!trigger) return;
+
+        e.preventDefault();
+        const eventTitle = trigger.getAttribute('data-event-title') || 'Nigerian Event on EventFlow';
+        const eventUrl = trigger.getAttribute('data-event-url') || window.location.href;
+        const fullUrl = eventUrl.startsWith('http') ? eventUrl : `${window.location.origin}${eventUrl}`;
+
+        if (modalEventName) modalEventName.textContent = `Invite attendees to "${eventTitle}"`;
+        if (shareInput) shareInput.value = fullUrl;
+
+        // Reset copy button state & alerts
+        if (copyBtnText) copyBtnText.textContent = 'Copy Link';
+        if (copyIcon) copyIcon.className = 'bi bi-clipboard-check me-1';
+        if (instagramTip) instagramTip.classList.add('d-none');
+
+        // Prepare encoded social share texts
+        const shareMsg = `Join us at "${eventTitle}"! Secure your attendee slot now on EventFlow:\n${fullUrl}`;
+        const encodedMsg = encodeURIComponent(shareMsg);
+        const encodedUrl = encodeURIComponent(fullUrl);
+        const encodedTitle = encodeURIComponent(`Join us at "${eventTitle}"!`);
+
+        // Update Social URLs
+        if (shareWhatsApp) shareWhatsApp.href = `https://api.whatsapp.com/send?text=${encodedMsg}`;
+        if (shareTwitter) shareTwitter.href = `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`;
+        if (shareLinkedIn) shareLinkedIn.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
+        if (shareFacebook) shareFacebook.href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+        if (shareTelegram) shareTelegram.href = `https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`;
+
+        // Native Web Share API if on mobile device supporting direct sharing
+        if (navigator.share && window.innerWidth < 768 && trigger.hasAttribute('data-native-share')) {
+            navigator.share({
+                title: eventTitle,
+                text: shareMsg,
+                url: fullUrl
+            }).catch(() => {
+                if (shareModalInstance) shareModalInstance.show();
+            });
+        } else {
+            if (shareModalInstance) shareModalInstance.show();
+        }
+    });
+
+    // Copy to Clipboard logic
+    function copyShareLinkToClipboard() {
+        if (!shareInput) return;
+        shareInput.select();
+        shareInput.setSelectionRange(0, 99999);
+        navigator.clipboard.writeText(shareInput.value).then(() => {
+            if (copyBtnText) copyBtnText.textContent = 'Copied!';
+            if (copyIcon) copyIcon.className = 'bi bi-check-lg me-1';
+            setTimeout(() => {
+                if (copyBtnText) copyBtnText.textContent = 'Copy Link';
+                if (copyIcon) copyIcon.className = 'bi bi-clipboard-check me-1';
+            }, 3000);
+        }).catch(() => {
+            document.execCommand('copy');
+            if (copyBtnText) copyBtnText.textContent = 'Copied!';
+        });
+    }
+
+    if (copyBtn) {
+        copyBtn.addEventListener('click', copyShareLinkToClipboard);
+    }
+
+    if (shareInstagram) {
+        shareInstagram.addEventListener('click', () => {
+            copyShareLinkToClipboard();
+            if (instagramTip) instagramTip.classList.remove('d-none');
+            // Attempt to open instagram app or web
+            setTimeout(() => {
+                window.open('https://instagram.com', '_blank');
+            }, 1000);
+        });
+    }
 });
