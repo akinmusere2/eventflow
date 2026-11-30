@@ -26,3 +26,19 @@ app = create_app('production')
 def serve_static(filename):
     static_folder = os.path.join(BASE_DIR, 'app', 'static')
     return send_from_directory(static_folder, filename)
+
+# Debug endpoint to verify DB path and /tmp contents
+@app.route('/debug')
+def debug_info():
+    import json, glob
+    db_url = os.getenv('DATABASE_URL', 'not set')
+    tmp_files = glob.glob('/tmp/*')
+    return json.dumps({
+        'DATABASE_URL': db_url,
+        'tmp_files': tmp_files,
+        'exists_tmp_db': os.path.exists(TMP_DB)
+    })
+
+# Ensure SQLAlchemy uses the env DB URL after app creation
+if app.config.get('SQLALCHEMY_DATABASE_URI') != os.getenv('DATABASE_URL'):
+    app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL')
